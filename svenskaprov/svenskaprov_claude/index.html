@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Språkhjälten – plugga svenska kapitel 1–3</title>
+<style>
+:root{
+  --bg1:#14123a;--bg2:#2a1b5e;--card:#ffffff14;--card2:#ffffff22;--line:#ffffff30;
+  --txt:#f6f4ff;--dim:#c3bfe6;--ok:#2fd18a;--okbg:#0f4a35;--bad:#ff6b81;--badbg:#5a1f33;--warn:#ffc857;--warnbg:#5a4310;
+  --acc:#8b7bff;--acc2:#ff7ad9;--gold:#ffd166;--r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--txt);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(1200px 700px at 80% -10%,#5b3bd6aa,transparent 60%),radial-gradient(900px 600px at -10% 20%,#e24fb455,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+#app{max-width:1020px;margin:0 auto;padding:12px 16px 40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+main:focus{outline:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-size:1.25rem;margin-bottom:10px}
+.dim{color:var(--dim)}
+.sr{position:absolute;left:-9999px}
+
+/* topbar */
+#top{display:flex;align-items:center;gap:12px;padding:8px 0 14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.brand b{background:linear-gradient(90deg,var(--gold),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvl{display:flex;align-items:center;gap:10px;flex:1;min-width:230px}
+.badge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15rem;background:conic-gradient(var(--gold),var(--acc2),var(--acc),var(--gold));color:#1b1448;box-shadow:0 0 0 3px #ffffff30,0 6px 18px #0006;flex:none}
+.lvl .meta{flex:1;min-width:0}
+.lvl .name{font-weight:700;font-size:.95rem;display:flex;justify-content:space-between;gap:8px}
+.bar{height:12px;border-radius:99px;background:#ffffff1f;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar.g>i{background:linear-gradient(90deg,#2fd18a,#9af0c8)}
+.iconbtn{min-width:48px;min-height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:1.25rem}
+.iconbtn:hover{background:var(--card2)}
+.homebtn{padding:0 16px;font-size:1rem;font-weight:700}
+
+/* generic panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;backdrop-filter:blur(6px)}
+.btn{min-height:56px;padding:12px 22px;border-radius:16px;font-weight:800;font-size:1.05rem;background:linear-gradient(180deg,var(--acc),#6a56ee);box-shadow:0 5px 0 #3f2fb0,0 10px 20px #0005;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #3f2fb0}
+.btn.sec{background:var(--card2);box-shadow:0 4px 0 #0006;border:1px solid var(--line)}
+.btn.good{background:linear-gradient(180deg,#34d996,#1ea872);box-shadow:0 5px 0 #0f6f4b}
+.btn.small{min-height:44px;padding:8px 16px;font-size:.95rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:48px;padding:8px 18px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--acc),#6a56ee);border-color:#fff8}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:#ffffff22}
+.tag.bok{background:#1f6fe055}.tag.ex{background:#e29a1f66}
+
+/* hero stats */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700}
+.reco{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#ffd16633,#ff7ad933);border-color:#ffd16688}
+.reco .t{flex:1;min-width:220px}
+
+/* mode cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mode{--c:var(--acc);position:relative;text-align:left;padding:16px;border-radius:var(--r);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#1a1550),#1a1550 85%);border:2px solid color-mix(in srgb,var(--c) 70%,#fff3);display:flex;flex-direction:column;gap:6px;min-height:150px;box-shadow:0 8px 22px #0005;transition:transform .15s,box-shadow .15s}
+.mode:hover:not(:disabled){transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 28px #0007}
+.mode:disabled{opacity:.5;cursor:not-allowed}
+.mode .ic{font-size:2.3rem;line-height:1;filter:drop-shadow(0 4px 6px #0006)}
+.mode h3{font-size:1.25rem}
+.mode p{margin:0;color:#e3dfff;font-size:.95rem}
+.mode .foot{margin-top:auto;font-size:.85rem;color:var(--dim)}
+.mode .cnt{position:absolute;top:12px;right:12px;min-width:34px;height:34px;border-radius:99px;background:var(--bad);display:grid;place-items:center;font-weight:800;padding:0 8px}
+
+/* progress rows */
+.prow{display:grid;grid-template-columns:minmax(150px,230px) 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff18}
+.prow:first-of-type{border-top:0}
+.prow .lbl{font-weight:700}.prow .sub{font-size:.8rem;color:var(--dim);font-weight:400}
+.prow .num{font-size:.9rem;color:var(--dim);white-space:nowrap}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.a{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:.85rem}
+.a .i{font-size:2rem;display:block}
+.a b{display:block;font-size:.95rem}
+.a.lock{opacity:.45;filter:grayscale(1)}
+.a.new{animation:pop .7s}
+
+/* round */
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rhead .bar{flex:1;min-width:120px}
+.combo{font-weight:800;color:var(--gold)}
+.qcard{position:relative;padding:20px;border-radius:22px;background:linear-gradient(180deg,#ffffff26,#ffffff10);border:1px solid var(--line);animation:slidein .35s}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.prompt{font-size:clamp(1.3rem,3.6vw,1.9rem);font-weight:700;margin:6px 0 18px;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--gold);margin:0 4px;vertical-align:baseline}
+.hint{color:var(--dim);font-size:.95rem;margin:-8px 0 14px}
+.opts{display:grid;gap:12px}
+@media(min-width:700px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{min-height:64px;padding:12px 16px;border-radius:16px;background:#ffffff1c;border:2px solid #ffffff40;text-align:left;font-weight:700;font-size:1.1rem;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 #0005;transition:transform .08s,background .15s}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:#ffffff2a;display:grid;place-items:center;font-size:.85rem}
+.opt:hover:not(:disabled){background:#ffffff33}
+.opt:active:not(:disabled){transform:translateY(3px)}
+.opt.sel{border-color:var(--gold);background:#ffd16633}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);animation:shake .4s}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.inp{display:flex;gap:10px;flex-wrap:wrap}
+.inp input{flex:1;min-width:200px;min-height:60px;padding:10px 16px;border-radius:16px;border:3px solid #ffffff55;background:#0b0a2488;color:var(--txt);font:inherit;font-size:1.3rem;font-weight:700}
+.inp input:disabled{opacity:.7}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.keys button{min-width:52px;min-height:48px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:1.2rem}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bank button{min-height:44px;padding:6px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700}
+.fb{margin-top:16px;padding:14px 16px;border-radius:16px;border:2px solid;animation:slidein .3s}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb.almost{background:var(--warnbg);border-color:var(--warn)}
+.fb.neutral{background:#ffffff18;border-color:var(--line)}
+.fb h3{font-size:1.2rem;margin-bottom:4px}
+.fb ul{margin:8px 0 0;padding:0;list-style:none}
+.fb li{padding:2px 0}
+.fb .ans{font-weight:800;font-size:1.15rem}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+.pulse{animation:pulse 1.4s infinite}
+.xpfloat{position:absolute;right:20px;top:10px;font-weight:900;color:var(--gold);font-size:1.4rem;pointer-events:none;animation:floatup 1.2s forwards}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:10px;align-content:start}
+.mb{min-height:58px;padding:10px 12px;border-radius:14px;background:#ffffff1c;border:2px solid #ffffff40;font-weight:700;font-size:1rem;text-align:left;box-shadow:0 3px 0 #0005}
+.mb.sel{border-color:var(--gold);background:#ffd16633}
+.mb.done{background:var(--okbg);border-color:var(--ok);opacity:.8}
+.mb.bad{animation:shake .4s;border-color:var(--bad);background:var(--badbg)}
+@media(max-width:520px){.match{gap:8px}.mb{font-size:.9rem;padding:8px}}
+
+/* results */
+.center{text-align:center}
+.stars{font-size:3rem;letter-spacing:6px}
+.stars span{display:inline-block;animation:pop .6s backwards}
+.big{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900}
+.boss{font-size:5rem;line-height:1;display:inline-block}
+.boss.hit{animation:bosshit .9s}
+.boss.dead{animation:bossdie 1.2s forwards}
+.hp{max-width:420px;margin:10px auto}
+.hp .bar{height:20px;background:#0006}
+.hp .bar>i{background:linear-gradient(90deg,#ff4d6d,#ff9f1c);transition:width 1.6s ease-out}
+.rev{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rev li{padding:12px 14px;border-radius:14px;background:#ffffff14;border:1px solid var(--line)}
+.rev li.bad{border-color:var(--bad)}
+.rev li.ok{border-color:#2fd18a66}
+
+/* misc */
+.note{padding:10px 14px;border-radius:12px;background:var(--warnbg);border:1px solid var(--warn);margin:8px 0;font-size:.95rem}
+#toasts{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:linear-gradient(120deg,#3b2a99,#a0338e);border:2px solid var(--gold);border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px #000a;animation:toastin .5s,toastout .5s 3.2s forwards}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+.modal-bg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:60;padding:16px;animation:fade .2s}
+.modal{max-width:560px;width:100%;max-height:88vh;overflow:auto;background:#241a5c;border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #000b}
+.modal h2{font-size:1.4rem}
+.modal .row{margin-top:16px;justify-content:flex-end}
+label.sw{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
+label.sw input{width:24px;height:24px}
+
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes floatup{to{transform:translateY(-46px);opacity:0}}
+@keyframes toastin{from{transform:translateY(-30px);opacity:0}}
+@keyframes toastout{to{transform:translateY(-20px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes bosshit{25%{transform:translateX(-14px) rotate(-8deg)}50%{transform:translateX(14px) rotate(8deg)}75%{transform:translateX(-8px)}}
+@keyframes bossdie{to{transform:translateY(40px) rotate(100deg) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:560px){
+  body{font-size:17px}
+  .prow{grid-template-columns:1fr auto}.prow .bar{grid-column:1/-1;order:3}
+  .qcard{padding:16px}
+  .grid{grid-template-columns:1fr}
+  .mode{min-height:0}
+}
+noscript{display:block;padding:20px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript>Spelet behöver JavaScript för att fungera. Öppna index.html i en vanlig webbläsare.</noscript>
+<script>
+const DATA = {"language":"sv-SE","notes":"Bokbaserad = uppgift från eller nära baserad på fotograferade sidor, med eget facit. Extra = nyskapad träning. Alternativ kan vara avsiktligt felstavade.","questions":[{"id":"q001","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder debatt?","answers":["diskussion där olika åsikter framförs"],"explanation":"diskussion där olika åsikter framförs","source":"bokbaserad","options":["diskussion där olika åsikter framförs","inom det egna landet","ännu en gång"]},{"id":"q002","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder enformig?","answers":["monoton, likadan hela tiden"],"explanation":"monoton, likadan hela tiden","source":"bokbaserad","options":["monoton, likadan hela tiden","utanför det egna landet eller som rör andra länder","tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen"]},{"id":"q003","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder inrikes?","answers":["inom det egna landet"],"explanation":"inom det egna landet","source":"bokbaserad","options":["inom det egna landet","ännu en gång","diskussion där olika åsikter framförs"]},{"id":"q004","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder utrikes?","answers":["utanför det egna landet eller som rör andra länder"],"explanation":"utanför det egna landet eller som rör andra länder","source":"bokbaserad","options":["utanför det egna landet eller som rör andra länder","tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen","monoton, likadan hela tiden"]},{"id":"q005","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder återigen?","answers":["ännu en gång"],"explanation":"ännu en gång","source":"bokbaserad","options":["ännu en gång","diskussion där olika åsikter framförs","inom det egna landet"]},{"id":"q006","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder dagstidning?","answers":["tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen"],"explanation":"tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen","source":"bokbaserad","options":["tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen","monoton, likadan hela tiden","utanför det egna landet eller som rör andra länder"]},{"id":"q007","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder skildring?","answers":["beskrivning eller berättelse om något"],"explanation":"beskrivning eller berättelse om något","source":"bokbaserad","options":["beskrivning eller berättelse om något","ytterlinje eller omriss","känna sig fram försiktigt eller osäkert"]},{"id":"q008","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder exakt?","answers":["precis, helt noggrann"],"explanation":"precis, helt noggrann","source":"bokbaserad","options":["precis, helt noggrann","kunna uppfatta eller skilja ut något","introducera, visa eller berätta om någon eller något"]},{"id":"q009","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder kontur?","answers":["ytterlinje eller omriss"],"explanation":"ytterlinje eller omriss","source":"bokbaserad","options":["ytterlinje eller omriss","känna sig fram försiktigt eller osäkert","beskrivning eller berättelse om något"]},{"id":"q010","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder urskilja?","answers":["kunna uppfatta eller skilja ut något"],"explanation":"kunna uppfatta eller skilja ut något","source":"bokbaserad","options":["kunna uppfatta eller skilja ut något","introducera, visa eller berätta om någon eller något","precis, helt noggrann"]},{"id":"q011","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder treva?","answers":["känna sig fram försiktigt eller osäkert"],"explanation":"känna sig fram försiktigt eller osäkert","source":"bokbaserad","options":["känna sig fram försiktigt eller osäkert","beskrivning eller berättelse om något","ytterlinje eller omriss"]},{"id":"q012","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder presentera?","answers":["introducera, visa eller berätta om någon eller något"],"explanation":"introducera, visa eller berätta om någon eller något","source":"bokbaserad","options":["introducera, visa eller berätta om någon eller något","precis, helt noggrann","kunna uppfatta eller skilja ut något"]},{"id":"q013","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder konkurs?","answers":["när en person eller ett företag inte kan betala sina skulder och försätts i konkurs"],"explanation":"när en person eller ett företag inte kan betala sina skulder och försätts i konkurs","source":"bokbaserad","options":["när en person eller ett företag inte kan betala sina skulder och försätts i konkurs","meddelande, ofta reklam eller erbjudande","med hög ljudstyrka"]},{"id":"q014","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder zombie?","answers":["levande död i skräckberättelser"],"explanation":"levande död i skräckberättelser","source":"bokbaserad","options":["levande död i skräckberättelser","inom sig, i sina tankar eller känslor","pengar som tjänas på reklam"]},{"id":"q015","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder annons?","answers":["meddelande, ofta reklam eller erbjudande"],"explanation":"meddelande, ofta reklam eller erbjudande","source":"bokbaserad","options":["meddelande, ofta reklam eller erbjudande","med hög ljudstyrka","när en person eller ett företag inte kan betala sina skulder och försätts i konkurs"]},{"id":"q016","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder inombords?","answers":["inom sig, i sina tankar eller känslor"],"explanation":"inom sig, i sina tankar eller känslor","source":"bokbaserad","options":["inom sig, i sina tankar eller känslor","pengar som tjänas på reklam","levande död i skräckberättelser"]},{"id":"q017","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder högljutt?","answers":["med hög ljudstyrka"],"explanation":"med hög ljudstyrka","source":"bokbaserad","options":["med hög ljudstyrka","när en person eller ett företag inte kan betala sina skulder och försätts i konkurs","meddelande, ofta reklam eller erbjudande"]},{"id":"q018","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vad betyder reklamintäkter?","answers":["pengar som tjänas på reklam"],"explanation":"pengar som tjänas på reklam","source":"bokbaserad","options":["pengar som tjänas på reklam","levande död i skräckberättelser","inom sig, i sina tankar eller känslor"]},{"id":"q019","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Jag tror inte att det är ___ att du känner kungen.","answers":["sant"],"explanation":"Det stavas sant.","source":"bokbaserad","options":["sant","sannt"]},{"id":"q020","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Känn på min ___. Jag tror jag har feber.","answers":["panna"],"explanation":"Det stavas panna.","source":"bokbaserad","options":["panna","pana"]},{"id":"q021","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Fick du ___ på provet?","answers":["godkänt"],"explanation":"Det stavas godkänt.","source":"bokbaserad","options":["godkänt","godkännt"]},{"id":"q022","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Idag ska jag ___ hundra flaskor!","answers":["panta"],"explanation":"Det stavas panta.","source":"bokbaserad","options":["panta","pannta"]},{"id":"q023","chapter":1,"page":25,"topic":"stavning","type":"multiple_choice","prompt":"Det är bra att ha ett brandlarm om det börjar att ___.","answers":["brinna"],"explanation":"Det stavas brinna.","source":"bokbaserad","options":["brinna","brina"]},{"id":"q024","chapter":1,"page":25,"topic":"stavning","type":"multiple_choice","prompt":"Tror du att det ___ liv på andra planeter?","answers":["finns"],"explanation":"Det stavas finns.","source":"bokbaserad","options":["finns","fins"]},{"id":"q025","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Jag ___ mig väldigt trött igår kväll.","answers":["kände"],"explanation":"Det stavas kände.","source":"bokbaserad","options":["kände","kännde"]},{"id":"q026","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Man måste lägga i ett ___ i automaten.","answers":["mynt"],"explanation":"Det stavas mynt.","source":"bokbaserad","options":["mynt","mynnt"]},{"id":"q027","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Lugna dig! Spring inte ___ hela tiden!","answers":["runt"],"explanation":"Det stavas runt.","source":"bokbaserad","options":["runt","runnt"]},{"id":"q028","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Ulrika är väldigt ___ i geografi.","answers":["kunnig"],"explanation":"Det stavas kunnig.","source":"bokbaserad","options":["kunnig","kunig"]},{"id":"q029","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Du är min allra bästa ___!","answers":["vän"],"explanation":"Det stavas vän.","source":"bokbaserad","options":["vän","vänn"]},{"id":"q030","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"___ du svara på den sista frågan på provet?","answers":["kunde"],"explanation":"Det stavas kunde.","source":"bokbaserad","options":["kunde","kunnde"]},{"id":"q031","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Under juni, juli och augusti är det ___.","answers":["sommar"],"explanation":"Det stavas sommar.","source":"bokbaserad","options":["sommar","somar"]},{"id":"q032","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Jag kommer aldrig att ___ den här dagen.","answers":["glömma"],"explanation":"Det stavas glömma.","source":"bokbaserad","options":["glömma","glöma"]},{"id":"q033","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Har du varit ___ i någon tennismatch?","answers":["domare"],"explanation":"Det stavas domare.","source":"bokbaserad","options":["domare","dommare"]},{"id":"q034","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Farfar minns aldrig var han lägger sina nycklar. Han är så ___.","answers":["glömsk"],"explanation":"Det stavas glömsk.","source":"bokbaserad","options":["glömsk","glömmsk"]},{"id":"q035","chapter":3,"page":65,"topic":"stavning","type":"multiple_choice","prompt":"I ___ provade jag att windsurfa för första gången.","answers":["somras"],"explanation":"Det stavas somras.","source":"bokbaserad","options":["somras","sommras"]},{"id":"q036","chapter":3,"page":65,"topic":"stavning","type":"multiple_choice","prompt":"Om man ska ta Simborgarmärket, måste man kunna ___ 200 meter.","answers":["simma"],"explanation":"Det stavas simma.","source":"bokbaserad","options":["simma","sima"]},{"id":"q037","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till jag?","answers":["mig"],"explanation":"Subjektsform: jag. Objektsform: mig.","source":"bokbaserad"},{"id":"q038","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till mig?","answers":["jag"],"explanation":"Subjektsform: jag. Objektsform: mig.","source":"bokbaserad"},{"id":"q039","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till du?","answers":["dig"],"explanation":"Subjektsform: du. Objektsform: dig.","source":"bokbaserad"},{"id":"q040","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till dig?","answers":["du"],"explanation":"Subjektsform: du. Objektsform: dig.","source":"bokbaserad"},{"id":"q041","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till han?","answers":["honom"],"explanation":"Subjektsform: han. Objektsform: honom.","source":"bokbaserad"},{"id":"q042","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till honom?","answers":["han"],"explanation":"Subjektsform: han. Objektsform: honom.","source":"bokbaserad"},{"id":"q043","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till hon?","answers":["henne"],"explanation":"Subjektsform: hon. Objektsform: henne.","source":"bokbaserad"},{"id":"q044","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till henne?","answers":["hon"],"explanation":"Subjektsform: hon. Objektsform: henne.","source":"bokbaserad"},{"id":"q045","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till hen?","answers":["hen"],"explanation":"Subjektsform: hen. Objektsform: hen.","source":"bokbaserad"},{"id":"q046","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till hen?","answers":["hen"],"explanation":"Subjektsform: hen. Objektsform: hen.","source":"bokbaserad"},{"id":"q047","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till den?","answers":["den"],"explanation":"Subjektsform: den. Objektsform: den.","source":"bokbaserad"},{"id":"q048","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till den?","answers":["den"],"explanation":"Subjektsform: den. Objektsform: den.","source":"bokbaserad"},{"id":"q049","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till det?","answers":["det"],"explanation":"Subjektsform: det. Objektsform: det.","source":"bokbaserad"},{"id":"q050","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till det?","answers":["det"],"explanation":"Subjektsform: det. Objektsform: det.","source":"bokbaserad"},{"id":"q051","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till vi?","answers":["oss"],"explanation":"Subjektsform: vi. Objektsform: oss.","source":"bokbaserad"},{"id":"q052","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till oss?","answers":["vi"],"explanation":"Subjektsform: vi. Objektsform: oss.","source":"bokbaserad"},{"id":"q053","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till ni?","answers":["er"],"explanation":"Subjektsform: ni. Objektsform: er.","source":"bokbaserad"},{"id":"q054","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till er?","answers":["ni"],"explanation":"Subjektsform: ni. Objektsform: er.","source":"bokbaserad"},{"id":"q055","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken objektsform hör till de?","answers":["dem"],"explanation":"Subjektsform: de. Objektsform: dem.","source":"bokbaserad"},{"id":"q056","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Vilken subjektsform hör till dem?","answers":["de"],"explanation":"Subjektsform: de. Objektsform: dem.","source":"bokbaserad"},{"id":"q057","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Byt ut personerna mot personliga pronomen: Matilda pussade Wilmer.","answers":["Hon pussade honom."],"explanation":"Rätt svar: Hon pussade honom.","source":"bokbaserad"},{"id":"q058","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Byt ut personerna mot personliga pronomen: Pappa hämtade Jonas och mig.","answers":["Han hämtade oss."],"explanation":"Rätt svar: Han hämtade oss.","source":"bokbaserad"},{"id":"q059","chapter":1,"page":25,"topic":"pronomen","type":"text","prompt":"Byt ut personerna mot personliga pronomen: Jonas och jag spelade mot Veronica och Selma.","answers":["Vi spelade mot dem."],"explanation":"Rätt svar: Vi spelade mot dem.","source":"bokbaserad"},{"id":"q060","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 14","answers":["fjorton"],"explanation":"Rätt svar: fjorton","source":"bokbaserad"},{"id":"q061","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 99","answers":["nittionio"],"explanation":"Rätt svar: nittionio","source":"bokbaserad"},{"id":"q062","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 31:a","answers":["trettioförsta"],"explanation":"Rätt svar: trettioförsta","source":"bokbaserad"},{"id":"q063","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: fyrtiofjärde","answers":["44:e"],"explanation":"Rätt svar: 44:e","source":"bokbaserad"},{"id":"q064","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: hundratjugoett","answers":["121"],"explanation":"Rätt svar: 121","source":"bokbaserad"},{"id":"q065","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: åttiosjunde","answers":["87:e"],"explanation":"Rätt svar: 87:e","source":"bokbaserad"},{"id":"q066","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: ettusentre","answers":["1 003","1003"],"explanation":"Rätt svar: 1 003","source":"bokbaserad"},{"id":"q067","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Klassen hade terminens ___ matematikprov.","answers":["första"],"explanation":"Ordningstal i löptext skrivs ofta med bokstäver. Detta är ett stilval där båda formerna ibland kan fungera.","source":"bokbaserad","options":["första","1:a"]},{"id":"q068","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Pi ≈ ___","answers":["3,14"],"explanation":"Decimaler skrivs med decimalkomma.","source":"bokbaserad","options":["3,14","tre komma fjorton"]},{"id":"q069","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Cirkelns omkrets är ___ cm.","answers":["98"],"explanation":"Mätetal med enhet skrivs normalt med siffror.","source":"bokbaserad","options":["98","nittioåtta"]},{"id":"q070","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Nu är det bara ___ minuter kvar!","answers":["fem"],"explanation":"Små tal i vanlig löptext skrivs ofta med bokstäver. Detta är ett stilval där båda formerna ibland kan fungera.","source":"bokbaserad","options":["fem","5"]},{"id":"q071","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Det är väl minst ___ gången han stör mina tankar.","answers":["trettionde"],"explanation":"Båda formerna är möjliga; här tränar vi bokstäver i löptext. Detta är ett stilval där båda formerna ibland kan fungera.","source":"bokbaserad","options":["trettionde","30:e"]},{"id":"q072","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ kom inte hit","answers":["Nej","Stopp","Halt"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Nej","Mu","Skål"]},{"id":"q073","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ jag vill inte äta sushi","answers":["Usch","Nej","Fy"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Usch","Hurra","Vov"]},{"id":"q074","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ till oss","answers":["Välkomna"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Välkomna","Kvack","Aj"]},{"id":"q075","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ Tyra slog i glaset med skeden","answers":["Klirr"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Klirr","Vov","Mu"]},{"id":"q076","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ ta för er av tårtan","answers":["Varsågoda"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Varsågoda","Halt","Pip"]},{"id":"q077","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ på er allihop","answers":["Hej","Goddag","Godkväll","Hallå"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Hej","Bom","Kvack"]},{"id":"q078","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"___ tiden går","answers":["Ticktack"],"explanation":"Välj den interjektion som passar sammanhanget. Flera uttryck kan ibland fungera.","source":"bokbaserad","options":["Ticktack","Skål","Vov"]},{"id":"q079","chapter":3,"page":65,"topic":"interjektioner","type":"text","prompt":"___! Det gjorde ont.","answers":["Aj"],"explanation":"Rätt svar: Aj","source":"extra"},{"id":"q080","chapter":3,"page":65,"topic":"interjektioner","type":"text","prompt":"___! Vi vann matchen.","answers":["Hurra"],"explanation":"Rätt svar: Hurra","source":"extra"},{"id":"q081","chapter":3,"page":65,"topic":"interjektioner","type":"text","prompt":"___! Hunden skällde.","answers":["Vov"],"explanation":"Rätt svar: Vov","source":"extra"},{"id":"q082","chapter":3,"page":65,"topic":"interjektioner","type":"text","prompt":"___! Jag råkade trampa dig på foten.","answers":["Förlåt"],"explanation":"Rätt svar: Förlåt","source":"extra"},{"id":"q083","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: sant eller sannt?","answers":["sant"],"explanation":"Rätt svar: sant","source":"extra","options":["sant","sannt"]},{"id":"q084","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: panna eller pana?","answers":["panna"],"explanation":"Rätt svar: panna","source":"extra","options":["panna","pana"]},{"id":"q085","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: godkänt eller godkännt?","answers":["godkänt"],"explanation":"Rätt svar: godkänt","source":"extra","options":["godkänt","godkännt"]},{"id":"q086","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: panta eller pannta?","answers":["panta"],"explanation":"Rätt svar: panta","source":"extra","options":["panta","pannta"]},{"id":"q087","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: brinna eller brina?","answers":["brinna"],"explanation":"Rätt svar: brinna","source":"extra","options":["brinna","brina"]},{"id":"q088","chapter":1,"page":24,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: finns eller fins?","answers":["finns"],"explanation":"Rätt svar: finns","source":"extra","options":["finns","fins"]},{"id":"q089","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: kände eller kännde?","answers":["kände"],"explanation":"Rätt svar: kände","source":"extra","options":["kände","kännde"]},{"id":"q090","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: mynt eller mynnt?","answers":["mynt"],"explanation":"Rätt svar: mynt","source":"extra","options":["mynt","mynnt"]},{"id":"q091","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: runt eller runnt?","answers":["runt"],"explanation":"Rätt svar: runt","source":"extra","options":["runt","runnt"]},{"id":"q092","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: kunnig eller kunig?","answers":["kunnig"],"explanation":"Rätt svar: kunnig","source":"extra","options":["kunnig","kunig"]},{"id":"q093","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: vän eller vänn?","answers":["vän"],"explanation":"Rätt svar: vän","source":"extra","options":["vän","vänn"]},{"id":"q094","chapter":2,"page":44,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: kunde eller kunnde?","answers":["kunde"],"explanation":"Rätt svar: kunde","source":"extra","options":["kunde","kunnde"]},{"id":"q095","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: sommar eller somar?","answers":["sommar"],"explanation":"Rätt svar: sommar","source":"extra","options":["sommar","somar"]},{"id":"q096","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: glömma eller glöma?","answers":["glömma"],"explanation":"Rätt svar: glömma","source":"extra","options":["glömma","glöma"]},{"id":"q097","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: domare eller dommare?","answers":["domare"],"explanation":"Rätt svar: domare","source":"extra","options":["domare","dommare"]},{"id":"q098","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: glömsk eller glömmsk?","answers":["glömsk"],"explanation":"Rätt svar: glömsk","source":"extra","options":["glömsk","glömmsk"]},{"id":"q099","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: somras eller sommras?","answers":["somras"],"explanation":"Rätt svar: somras","source":"extra","options":["somras","sommras"]},{"id":"q100","chapter":3,"page":64,"topic":"stavning","type":"multiple_choice","prompt":"Vilket ord är rätt stavat: simma eller sima?","answers":["simma"],"explanation":"Rätt svar: simma","source":"extra","options":["simma","sima"]},{"id":"q101","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: diskussion där olika åsikter framförs?","answers":["debatt"],"explanation":"Rätt svar: debatt","source":"extra","options":["debatt","enformig","inrikes"]},{"id":"q102","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: monoton, likadan hela tiden?","answers":["enformig"],"explanation":"Rätt svar: enformig","source":"extra","options":["enformig","debatt","inrikes"]},{"id":"q103","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: inom det egna landet?","answers":["inrikes"],"explanation":"Rätt svar: inrikes","source":"extra","options":["inrikes","debatt","enformig"]},{"id":"q104","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: utanför det egna landet eller som rör andra länder?","answers":["utrikes"],"explanation":"Rätt svar: utrikes","source":"extra","options":["utrikes","debatt","enformig"]},{"id":"q105","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: ännu en gång?","answers":["återigen"],"explanation":"Rätt svar: återigen","source":"extra","options":["återigen","debatt","enformig"]},{"id":"q106","chapter":1,"page":24,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: tidning med aktuella nyheter som kommer ut regelbundet, oftast dagligen?","answers":["dagstidning"],"explanation":"Rätt svar: dagstidning","source":"extra","options":["dagstidning","debatt","enformig"]},{"id":"q107","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: beskrivning eller berättelse om något?","answers":["skildring"],"explanation":"Rätt svar: skildring","source":"extra","options":["skildring","exakt","kontur"]},{"id":"q108","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: precis, helt noggrann?","answers":["exakt"],"explanation":"Rätt svar: exakt","source":"extra","options":["exakt","skildring","kontur"]},{"id":"q109","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: ytterlinje eller omriss?","answers":["kontur"],"explanation":"Rätt svar: kontur","source":"extra","options":["kontur","skildring","exakt"]},{"id":"q110","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: kunna uppfatta eller skilja ut något?","answers":["urskilja"],"explanation":"Rätt svar: urskilja","source":"extra","options":["urskilja","skildring","exakt"]},{"id":"q111","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: känna sig fram försiktigt eller osäkert?","answers":["treva"],"explanation":"Rätt svar: treva","source":"extra","options":["treva","skildring","exakt"]},{"id":"q112","chapter":2,"page":44,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: introducera, visa eller berätta om någon eller något?","answers":["presentera"],"explanation":"Rätt svar: presentera","source":"extra","options":["presentera","skildring","exakt"]},{"id":"q113","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: när en person eller ett företag inte kan betala sina skulder och försätts i konkurs?","answers":["konkurs"],"explanation":"Rätt svar: konkurs","source":"extra","options":["konkurs","zombie","annons"]},{"id":"q114","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: levande död i skräckberättelser?","answers":["zombie"],"explanation":"Rätt svar: zombie","source":"extra","options":["zombie","konkurs","annons"]},{"id":"q115","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: meddelande, ofta reklam eller erbjudande?","answers":["annons"],"explanation":"Rätt svar: annons","source":"extra","options":["annons","konkurs","zombie"]},{"id":"q116","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: inom sig, i sina tankar eller känslor?","answers":["inombords"],"explanation":"Rätt svar: inombords","source":"extra","options":["inombords","konkurs","zombie"]},{"id":"q117","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: med hög ljudstyrka?","answers":["högljutt"],"explanation":"Rätt svar: högljutt","source":"extra","options":["högljutt","konkurs","zombie"]},{"id":"q118","chapter":3,"page":64,"topic":"ordkunskap","type":"multiple_choice","prompt":"Vilket ord betyder: pengar som tjänas på reklam?","answers":["reklamintäkter"],"explanation":"Rätt svar: reklamintäkter","source":"extra","options":["reklamintäkter","konkurs","zombie"]},{"id":"x201","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 13","answers":["tretton"],"explanation":"Rätt svar: tretton","source":"extra"},{"id":"x202","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 17","answers":["sjutton"],"explanation":"Rätt svar: sjutton","source":"extra"},{"id":"x203","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 21","answers":["tjugoett"],"explanation":"Rätt svar: tjugoett","source":"extra"},{"id":"x204","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 38","answers":["trettioåtta"],"explanation":"Rätt svar: trettioåtta","source":"extra"},{"id":"x205","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 52","answers":["femtiotvå"],"explanation":"Rätt svar: femtiotvå","source":"extra"},{"id":"x206","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 66","answers":["sextiosex"],"explanation":"Rätt svar: sextiosex","source":"extra"},{"id":"x207","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med bokstäver: 100","answers":["hundra"],"explanation":"Rätt svar: hundra","source":"extra"},{"id":"x208","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: tjugoandra","answers":["22:a"],"explanation":"Rätt svar: 22:a. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x209","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: elfte","answers":["11:e"],"explanation":"Rätt svar: 11:e. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x210","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: tolfte","answers":["12:e"],"explanation":"Rätt svar: 12:e. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x211","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: sextioförsta","answers":["61:a"],"explanation":"Rätt svar: 61:a. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x212","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: trettiotredje","answers":["33:e"],"explanation":"Rätt svar: 33:e. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x213","chapter":2,"page":45,"topic":"räkneord","type":"text","prompt":"Skriv med siffror: nittionde","answers":["90:e"],"explanation":"Rätt svar: 90:e. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra"},{"id":"x214","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Hur skriver du sjunde med siffror?","answers":["7:e"],"explanation":"Rätt svar: 7:e. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra","options":["7:e","7:a","7"]},{"id":"x215","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Hur skriver du första med siffror?","answers":["1:a"],"explanation":"Rätt svar: 1:a. Ordningstal skrivna med siffror får ändelse: 1:a, 2:a men 3:e, 4:e, 5:e … (11:e, 12:e).","source":"extra","options":["1:a","1:e","1"]},{"id":"x216","chapter":2,"page":45,"topic":"räkneord","type":"multiple_choice","prompt":"Vilket är ett ordningstal?","answers":["tredje"],"explanation":"Ordningstal anger placering (första, andra, tredje). Grundtal anger antal (ett, två, tre).","source":"extra","options":["tredje","tre","tretton"]},{"id":"x301","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"Välj rätt skrivsätt:","answers":["Nej, kom inte hit!"],"explanation":"Interjektionen börjar med stor bokstav i början av meningen, och komma (eller utropstecken) skiljer den från resten.","source":"extra","options":["Nej, kom inte hit!","nej kom inte hit","Nej kom inte hit"]},{"id":"x302","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"Välj rätt skrivsätt:","answers":["Usch, jag vill inte äta sushi!"],"explanation":"Efter kommatecknet fortsätter samma mening med liten bokstav.","source":"extra","options":["Usch, jag vill inte äta sushi!","usch, jag vill inte äta sushi!","Usch Jag vill inte äta sushi!"]},{"id":"x303","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"Välj rätt skrivsätt:","answers":["Klirr! Tyra slog i glaset med skeden."],"explanation":"Efter ett utropstecken börjar en ny mening med stor bokstav.","source":"extra","options":["Klirr! Tyra slog i glaset med skeden.","Klirr! tyra slog i glaset med skeden.","klirr! Tyra slog i glaset med skeden."]},{"id":"x304","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"Välj rätt skrivsätt:","answers":["Hej på er allihop!"],"explanation":"När interjektionen hör ihop med resten av meningen behövs inget komma.","source":"extra","options":["Hej på er allihop!","hej på er allihop!","Hej, på er allihop!"]},{"id":"x305","chapter":3,"page":65,"topic":"interjektioner","type":"multiple_choice","prompt":"Välj rätt skrivsätt:","answers":["Ticktack, tiden går."],"explanation":"Ljudord som ticktack kan följas av komma, och meningen fortsätter med liten bokstav.","source":"extra","options":["Ticktack, tiden går.","ticktack, tiden går.","Ticktack, Tiden går."]}]};
+(function(){
+'use strict';
+const Q = DATA.questions;
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).normalize('NFC').replace(/[   ]/g, ' ').trim().replace(/\s+/g, ' ');
+const lc = s => norm(s).toLocaleLowerCase('sv-SE');
+const isUp = ch => !!ch && ch === ch.toLocaleUpperCase('sv-SE') && ch !== ch.toLocaleLowerCase('sv-SE');
+
+/* ---------- Ämnen, lägen, texter ---------- */
+const TOPICS = {
+  'ordkunskap': {name: 'Ordkunskap', icon: '📚'},
+  'stavning': {name: 'Stavning', icon: '✏️'},
+  'pronomen': {name: 'Personliga pronomen', icon: '👥'},
+  'räkneord': {name: 'Räkneord', icon: '🔢'},
+  'interjektioner': {name: 'Interjektioner', icon: '📣'}
+};
+const MODES = [
+  {id:'ord',   name:'Ordmästaren',      icon:'🧙', c:'#8b7bff', topic:'ordkunskap',     desc:'Vad betyder orden? Välj rätt betydelse och para ihop ord.'},
+  {id:'stav',  name:'Stavningsduellen', icon:'⚔️', c:'#ff7a59', topic:'stavning',       desc:'Duellera mot stavfelen: välj eller skriv rätt stavning.'},
+  {id:'pron',  name:'Pronomenjakten',   icon:'🎯', c:'#2fd18a', topic:'pronomen',       desc:'Jaga jag/mig, vi/oss, han/honom och fler pronomen.'},
+  {id:'siff',  name:'Sifferkoden',      icon:'🔢', c:'#2ec4f1', topic:'räkneord',       desc:'Knäck koden: grundtal, ordningstal, siffror och bokstäver.'},
+  {id:'utrop', name:'Utropsmästaren',   icon:'📣', c:'#ffc857', topic:'interjektioner', desc:'Stor bokstav och skiljetecken vid utrop som Aj! och Hej!'},
+  {id:'boss',  name:'Bossfight',        icon:'🐉', c:'#ff4d6d',                          desc:'Provläge! Frågor från alla kapitel. Facit visas efteråt.'},
+  {id:'rev',   name:'Revanschen',       icon:'🔁', c:'#ff7ad9',                          desc:'Ta revansch på frågor du svarat fel på tidigare.'},
+  {id:'smart', name:'Träningspasset',   icon:'🎒', c:'#7ee081',                          desc:'Spelet väljer det du behöver träna mest på just nu.'}
+];
+const LEVELS = ['Nybörjare','Ordlärling','Bokstavsvän','Ordjägare','Stavspejare','Språkriddare','Grammatikhjälte','Ordmagiker','Språkmästare','Ordkung','Språkdrake','Legend'];
+const BOSSES = ['🐉','👹','🧟','🦖','👾','🧌'];
+const PRON_PAIRS = [['jag','mig'],['du','dig'],['han','honom'],['hon','henne'],['vi','oss'],['ni','er'],['de','dem']];
+const STYLE_BOTH = new Set(['q067','q070','q071']); // stilval: båda alternativen godtas
+const SOFT_NOTE = {
+  q068: 'Det här är en vanlig konvention, inte en absolut regel.',
+  q069: 'Det här är en vanlig konvention, inte en absolut regel.'
+};
+// Interjektionsmeningar: ordet följs av tecken som boken visar först; fler kan fungera.
+const INTERJ = {
+  q072: {tail:'kom inte hit',              seps:[',','!'], ends:['!','.']},
+  q073: {tail:'jag vill inte äta sushi',   seps:[',','!'], ends:['!','.']},
+  q074: {tail:'till oss',                  seps:[''],      ends:['!','.']},
+  q075: {tail:'Tyra slog i glaset med skeden', seps:['!',','], ends:['.','!']},
+  q076: {tail:'ta för er av tårtan',       seps:[',','!'], ends:['!','.']},
+  q077: {tail:'på er allihop',             seps:[''],      ends:['!','.']},
+  q078: {tail:'tiden går',                 seps:[',','!'], ends:['.','!']}
+};
+
+/* ---------- Lagring (tål blockerad localStorage) ---------- */
+const KEY = 'svenskaprov-pluggspel-v1';
+let storageOK = true;
+const TESTING = /[?&]selftest/.test(location.search);
+const fresh = () => ({v:1, xp:0, stats:{}, ach:{}, c:{rounds:0, bossPlays:0, bossWins:0, bestBoss:0, perfectBoss:0, bestStreak:0, matchPerfect:0, interjOk:0, cleared:0, ok:{}, okCh:{}, modes:{}}, set:{ch:0, extra:true, sound:false}});
+function load(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const s = JSON.parse(raw); if (s && s.v === 1) { const f = fresh(); return Object.assign(f, s, {c:Object.assign(f.c, s.c), set:Object.assign(f.set, s.set)}); } }
+  } catch (e) { storageOK = false; }
+  return fresh();
+}
+let S = TESTING ? fresh() : load();
+function saveRaw(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { storageOK = false; }
+}
+function save(){ if (!TESTING) saveRaw(); }
+
+/* ---------- Nivåer, XP ---------- */
+const lvlXp = L => 30 * L * (L - 1);
+const levelOf = xp => { let L = 1; while (xp >= lvlXp(L + 1)) L++; return L; };
+const levelName = L => LEVELS[Math.min(L - 1, LEVELS.length - 1)];
+
+/* ---------- Statistik per fråga ---------- */
+const st = id => S.stats[id];
+function topicAcc(t){
+  let n = 0, ok = 0;
+  for (const q of Q) if (q.topic === t) { const s = st(q.id); if (s) { n += s.n; ok += s.ok; } }
+  return (ok + 2) / (n + 3);
+}
+function weight(q, acc){
+  const s = st(q.id);
+  let w = !s ? 3 : [5, 3.5, 2, 1, 0.4][s.box];
+  if (s && s.box >= 2 && Date.now() - s.last > 2 * 864e5) w *= 2;
+  return w * (1 + 1.5 * (1 - (acc || topicAcc(q.topic))));
+}
+const mastered = q => { const s = st(q.id); return !!s && s.box >= 2; };
+const needsRevenge = q => { const s = st(q.id); return !!s && s.wr > 0 && s.box < 2; };
+
+function pickWeighted(arr, n, wf, cap){
+  const pool = arr.slice(), out = [], per = {};
+  while (out.length < n && pool.length) {
+    const ws = pool.map(wf); let r = Math.random() * ws.reduce((a, b) => a + b, 0), i = 0;
+    for (; i < pool.length - 1; i++) { r -= ws[i]; if (r <= 0) break; }
+    const x = pool.splice(i, 1)[0];
+    if (cap) { const k = cap.key(x); if ((per[k] || 0) >= cap.max) continue; per[k] = (per[k] || 0) + 1; }
+    out.push(x);
+  }
+  return out;
+}
+function poolFor(o){
+  o = o || {};
+  const ch = o.chapter != null ? o.chapter : S.set.ch;
+  return Q.filter(q => (!ch || q.chapter === ch) && (S.set.extra || q.source === 'bokbaserad' || o.allowExtra) && (!o.topic || q.topic === o.topic));
+}
+
+/* ---------- Rättning ---------- */
+function levenshtein(a, b){
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const stripEnd = s => s.replace(/[.!?]+$/, '');
+const noSpace = s => norm(s).replace(/\s/g, '').toLowerCase();
+function ordEnding(n){ n = +n; const m = n % 100; return (n % 10 === 1 || n % 10 === 2) && m !== 11 && m !== 12 ? ':a' : ':e'; }
+
+// Alla checkers returnerar {status:'ok'|'almost'|'wrong', notes:[...], checks?:[...]}
+function checkMC(q, opt){
+  const ok = q.answers.includes(opt) || (STYLE_BOTH.has(q.id) && q.options.includes(opt));
+  const notes = [];
+  if (ok && STYLE_BOTH.has(q.id)) notes.push('Båda skrivsätten kan fungera (stilval). Här tränar vi: <b>' + esc(q.answers[0]) + '</b>.');
+  if (SOFT_NOTE[q.id]) notes.push(SOFT_NOTE[q.id]);
+  return {status: ok ? 'ok' : 'wrong', notes};
+}
+function checkText(q, input, kind){
+  const t = norm(input), notes = [];
+  if (!t) return {status:'wrong', notes:['Skriv ett svar först.']};
+  if (kind === 'pron') {
+    const ok = q.answers.some(a => lc(stripEnd(a)) === lc(stripEnd(t)));
+    if (ok && q.answers[0].includes(' ')) {
+      if (!isUp(t[0])) notes.push('Tips: en mening börjar med stor bokstav.');
+      if (!/[.!?]$/.test(t)) notes.push('Tips: avsluta meningen med punkt.');
+    }
+    return {status: ok ? 'ok' : 'wrong', notes};
+  }
+  if (kind === 'num') {
+    const wantsDigits = /siffror/.test(q.prompt);
+    if (wantsDigits) {
+      const ok = q.answers.some(a => noSpace(a) === noSpace(t));
+      if (!ok && /^\d+$/.test(noSpace(t)) && q.answers.some(a => /:[ae]$/.test(a)))
+        notes.push('Ordningstal med siffror behöver ändelse, till exempel ' + esc(q.answers[0]) + '.');
+      else if (!ok && /^\d+:[ae]$/.test(noSpace(t)) && q.answers.some(a => /:[ae]$/.test(a)))
+        notes.push('Kolla ändelsen: 1:a och 2:a, men 3:e, 4:e, 5:e … (11:e och 12:e).');
+      return {status: ok ? 'ok' : 'wrong', notes};
+    }
+    const ok = q.answers.some(a => lc(a) === lc(t));
+    if (!ok && q.answers.some(a => levenshtein(lc(a), lc(t)) <= 2)) notes.push('Nära! Kolla stavningen, och behåll å/ä/ö och dubbelteckning.');
+    return {status: ok ? 'ok' : 'wrong', notes};
+  }
+  if (kind === 'spell') {
+    const ok = q.answers.some(a => lc(a) === lc(t));
+    if (!ok && q.answers.some(a => levenshtein(lc(a), lc(t)) <= 2)) notes.push('Nära! Kolla bokstäverna och dubbelteckningen.');
+    return {status: ok ? 'ok' : 'wrong', notes};
+  }
+  if (kind === 'iword') {
+    const ok = q.answers.some(a => lc(a) === lc(t));
+    if (ok && !isUp(t[0])) return {status:'almost', notes:['Rätt ord! Men det inleder meningen, så det ska ha <b>stor bokstav</b>: ' + esc(q.answers[0]) + '.']};
+    return {status: ok ? 'ok' : 'wrong', notes};
+  }
+  return {status:'wrong', notes};
+}
+// Hel mening med interjektion: separat återkoppling på ord, versal, skiljetecken.
+function checkSentence(q, text){
+  const cfg = INTERJ[q.id];
+  const t = norm(text).replace(/\s+([,!.?])/g, '$1');
+  const m = t.match(/^([^\s,!.?]+)([,!.]?)\s*([\s\S]*)$/);
+  const example = exampleSentence(q);
+  if (!m) return {status:'wrong', notes:['Skriv hela meningen.'], checks:[], example};
+  const w = m[1], sep = m[2];
+  let rest = m[3], end = '';
+  const em = rest.match(/[.!?]+$/);
+  if (em) { end = em[0]; rest = rest.slice(0, -end.length).trim(); }
+  const wordOk = q.answers.some(a => lc(a) === lc(w));
+  const capOk = isUp(w[0]);
+  const sepOk = cfg.seps.includes(sep);
+  const natural = cfg.tail[0];
+  const expectFirst = sep === '!' ? natural.toLocaleUpperCase('sv-SE') : natural;
+  const nextOk = !rest || rest[0] === expectFirst;
+  const endOk = end.length === 1 && cfg.ends.includes(end);
+  const restOk = lc(rest) === lc(cfg.tail);
+  const sepHint = cfg.seps.length === 1 && cfg.seps[0] === '' ? 'Här hör ordet ihop med resten av meningen, så inget tecken efter det.' : 'Efter utropsordet kan du ha komma eller utropstecken.';
+  const checks = [
+    {ok: wordOk, label: 'Ett passande utropsord först', hint: 'Prova ett av: ' + q.answers.join(', ') + '.'},
+    {ok: capOk, label: 'Stor bokstav i början av meningen', hint: 'Meningen börjar med stor bokstav.'},
+    {ok: sepOk, label: 'Rätt tecken efter utropsordet', hint: sepHint},
+    {ok: nextOk, label: 'Rätt bokstav efter tecknet', hint: sep === '!' ? 'Efter ! börjar en ny mening: stor bokstav.' : 'Efter komma eller utan tecken fortsätter meningen: liten bokstav (utom namn).'},
+    {ok: endOk, label: 'Rätt tecken i slutet', hint: 'Avsluta meningen med ' + cfg.ends.map(e => '«' + e + '»').join(' eller ') + '.'}
+  ];
+  const notes = [];
+  if (!restOk) notes.push('Resten av meningen ska vara: «' + esc(cfg.tail) + '». Kolla att du skrivit av den rätt.');
+  const fmtOk = checks.slice(1).every(c => c.ok);
+  const status = !wordOk ? 'wrong' : (fmtOk ? 'ok' : 'almost');
+  return {status, checks, notes, example};
+}
+function exampleSentence(q){
+  const cfg = INTERJ[q.id], sep = cfg.seps[0], w = q.answers[0];
+  const tail = sep === '!' ? cfg.tail[0].toLocaleUpperCase('sv-SE') + cfg.tail.slice(1) : cfg.tail;
+  return w + sep + ' ' + tail + cfg.ends[0];
+}
+const rawSentence = q => q.prompt.replace('___', '<b>…</b>').toLocaleLowerCase('sv-SE');
+
+/* ---------- Förklaringar ---------- */
+function explain(q){
+  const a = q.answers[0];
+  let m;
+  if (q.topic === 'ordkunskap') {
+    if ((m = q.prompt.match(/^Vad betyder (.+)\?$/))) return `<b>${esc(m[1])}</b> betyder: ${esc(a)}.`;
+    if ((m = q.prompt.match(/^Vilket ord betyder: (.+)\?$/))) return `<b>${esc(a)}</b> betyder: ${esc(m[1].replace(/\?$/, ''))}.`;
+  }
+  if (q.topic === 'stavning' && q.options) {
+    const wrong = q.options.find(o => o !== a);
+    const sentence = q.prompt.includes('___') ? ' ' + esc(q.prompt.replace('___', a)) : '';
+    return `Rätt stavning: <b>${esc(a)}</b> (inte ${esc(wrong)}).${sentence}`;
+  }
+  if (q.topic === 'interjektioner' && INTERJ[q.id]) return `Flera passar ibland. Förslag: <b>${esc(exampleSentence(q))}</b> Giltiga ord: ${esc(q.answers.join(', '))}.`;
+  return esc(q.explanation);
+}
+const answerText = q => q.answers.length > 1 ? q.answers.join(' / ') : q.answers[0];
+const srcTag = q => q.source === 'bokbaserad' ? `<span class="tag bok">📖 Från boken, s. ${q.page}</span>` : '<span class="tag ex">✨ Extra träning</span>';
+
+/* ---------- Ljud, effekter, toasts ---------- */
+let actx = null;
+function beep(freqs){
+  if (!S.set.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.11;
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    });
+  } catch (e) {}
+}
+const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n){
+  if (reduced()) return;
+  const cv = $('#fx'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ffd166','#ff7ad9','#8b7bff','#2fd18a','#2ec4f1','#ff7a59'];
+  const ps = Array.from({length: n || 120}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 3, s: 5 + Math.random() * 7, c: cols[rnd(cols.length)], r: Math.random() * 6, vr: (Math.random() - .5) * .4}));
+  let f = 0;
+  (function step(){
+    cx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); cx.restore(); });
+    if (++f < 110) requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+function toast(html){
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html;
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
+}
+function showModal(title, body, buttons){
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><div>${body}</div><div class="row">${buttons.map((b, i) => `<button class="btn ${b.cls || 'sec'} small" data-mb="${i}">${esc(b.label)}</button>`).join('')}</div></div>`;
+  const close = () => bg.remove();
+  bg.addEventListener('click', e => {
+    const b = e.target.closest('[data-mb]');
+    if (b) { const f = buttons[+b.dataset.mb].fn; close(); if (f) f(); }
+    else if (e.target === bg) close();
+  });
+  $('#modal').appendChild(bg);
+  const first = bg.querySelector('button'); if (first) first.focus();
+  return close;
+}
+
+/* ---------- Prestationer ---------- */
+const nMast = () => Q.filter(mastered).length;
+const okT = t => S.c.ok[t] || 0;
+const ACH = [
+  {id:'first',  i:'👣', n:'Första steget',     d:'Spela din första omgång',               t:() => S.c.rounds >= 1},
+  {id:'ord',    i:'🧙', n:'Ordmästare',        d:'10 rätt i Ordkunskap',                  t:() => okT('ordkunskap') >= 10},
+  {id:'stav',   i:'⚔️', n:'Stavningsduellant', d:'10 rätt i Stavning',                    t:() => okT('stavning') >= 10},
+  {id:'pron',   i:'🎯', n:'Pronomenjägare',    d:'10 rätt i Pronomen',                    t:() => okT('pronomen') >= 10},
+  {id:'siff',   i:'🔢', n:'Kodknäckare',       d:'10 rätt i Räkneord',                    t:() => okT('räkneord') >= 10},
+  {id:'utrop',  i:'📣', n:'Utropstalang',      d:'8 rätt i Interjektioner',               t:() => okT('interjektioner') >= 8},
+  {id:'caps',   i:'🔠', n:'Stor bokstav-hjälte', d:'5 perfekta utropsmeningar',           t:() => S.c.interjOk >= 5},
+  {id:'match',  i:'🧩', n:'Matchmästaren',     d:'Para ihop allt utan miss',              t:() => S.c.matchPerfect >= 1},
+  {id:'s5',     i:'🔥', n:'Het serie',         d:'5 rätt i rad',                          t:() => S.c.bestStreak >= 5},
+  {id:'s10',    i:'🌋', n:'Glödhet serie',     d:'10 rätt i rad',                         t:() => S.c.bestStreak >= 10},
+  {id:'boss',   i:'🐲', n:'Drakdödare',        d:'Besegra bossen (70 % rätt)',            t:() => S.c.bossWins >= 1},
+  {id:'perfect',i:'👑', n:'Felfritt prov',     d:'Alla rätt i Bossfight',                 t:() => S.c.perfectBoss >= 1},
+  {id:'rev',    i:'🔁', n:'Revanschens hjälte',d:'Rätta till 3 tidigare fel',             t:() => S.c.cleared >= 3},
+  {id:'ch',     i:'🗺️', n:'Kapitelresenär',    d:'5 rätt i varje kapitel',                t:() => [1,2,3].every(c => (S.c.okCh[c] || 0) >= 5)},
+  {id:'all',    i:'🧭', n:'Upptäckare',        d:'Prova alla spellägen',                  t:() => MODES.every(m => S.c.modes[m.id])},
+  {id:'lv5',    i:'⭐', n:'Nivå 5',            d:'Nå nivå 5',                             t:() => levelOf(S.xp) >= 5},
+  {id:'half',   i:'📈', n:'Halvvägs',          d:'Bemästra hälften av frågorna',          t:() => nMast() >= Q.length / 2},
+  {id:'ready',  i:'🎓', n:'Provklar',          d:'Bemästra 90 % av frågorna',             t:() => nMast() >= Q.length * .9}
+];
+function checkAch(){
+  for (const a of ACH) if (!S.ach[a.id] && a.t()) {
+    S.ach[a.id] = Date.now();
+    if (sess) sess.newAch.push(a);
+    toast(`${a.i} Prestation upplåst: <b>${esc(a.n)}</b>`); beep([660, 880, 1100]);
+  }
+}
+function addXP(n){
+  if (!n) return;
+  const before = levelOf(S.xp); S.xp += n; const after = levelOf(S.xp);
+  if (after > before) { toast(`🎉 Ny nivå! <b>Nivå ${after}: ${esc(levelName(after))}</b>`); confetti(160); beep([523, 659, 784, 1047]); }
+  renderTop();
+}
+function record(q, status){
+  const s = S.stats[q.id] || (S.stats[q.id] = {n:0, ok:0, wr:0, box:0, last:0});
+  const was = s.box >= 2, hadWr = s.wr > 0;
+  s.n++; s.last = Date.now();
+  if (status === 'ok') { s.ok++; s.box = Math.min(4, s.box + 1); S.c.ok[q.topic] = okT(q.topic) + 1; S.c.okCh[q.chapter] = (S.c.okCh[q.chapter] || 0) + 1; }
+  else { s.wr++; s.box = 0; }
+  const newly = !was && s.box >= 2;
+  if (newly && hadWr) S.c.cleared++;
+  return newly;
+}
+
+/* ---------- Bygg omgångar ---------- */
+let sess = null, view = 'home', cur = null;
+function variantOf(q, mode){
+  if (q.topic === 'interjektioner') {
+    if (q.type === 'text') return 'iword';
+    if (INTERJ[q.id]) return 'isent';
+    return 'mc';
+  }
+  if (q.type === 'text') return q.topic === 'pronomen' ? 'pron' : q.topic === 'räkneord' ? 'num' : 'spell';
+  if (q.topic === 'stavning' && q.source === 'bokbaserad' && mode !== 'boss' && Math.random() < .5) return 'spell';
+  return 'mc';
+}
+const mkItem = (q, mode, retry) => ({kind:'q', q, variant: variantOf(q, mode), retry: !!retry});
+function matchCands(set, o){
+  const p = poolFor(Object.assign({allowExtra: true}, o));
+  if (set === 'ord') return p.filter(q => q.topic === 'ordkunskap' && q.source === 'bokbaserad' && /^Vad betyder /.test(q.prompt))
+    .map(q => ({a: q.prompt.replace(/^Vad betyder (.+)\?$/, '$1'), b: q.answers[0], qid: q.id}));
+  const ids = new Set(p.map(q => q.id)), out = [];
+  for (const [s, o2] of PRON_PAIRS) { const q = Q.find(x => x.prompt === `Vilken objektsform hör till ${s}?`); if (q && ids.has(q.id)) out.push({a: s, b: o2, qid: q.id}); }
+  return out;
+}
+function mkMatch(set, o){
+  const c = matchCands(set, o);
+  if (c.length < 4) return null;
+  const acc = topicAcc(set === 'ord' ? 'ordkunskap' : 'pronomen');
+  return {kind:'match', set, pairs: pickWeighted(c, 4, x => weight(byId[x.qid], acc))};
+}
+function buildBoss(){
+  const quota = {'ordkunskap':3, 'stavning':3, 'pronomen':4, 'räkneord':5, 'interjektioner':4};
+  const out = [];
+  for (const ch of (S.set.ch ? [S.set.ch] : [1, 2, 3])) {
+    let part = [];
+    for (const t of Object.keys(quota)) part.push(...shuffle(Q.filter(q => q.chapter === ch && q.topic === t && q.source === 'bokbaserad')).slice(0, quota[t]));
+    out.push(...shuffle(part));
+  }
+  return out.map(q => mkItem(q, 'boss'));
+}
+function buildItems(modeId, o){
+  const N = 10, mode = MODES.find(m => m.id === modeId);
+  if (modeId === 'boss') return buildBoss();
+  if (modeId === 'rev') {
+    const p = poolFor().filter(needsRevenge);
+    return pickWeighted(p, N, q => weight(q) + 1).map(q => mkItem(q, 'rev'));
+  }
+  if (modeId === 'smart') {
+    const g = o && o.group;
+    const p = g ? poolFor({chapter: g.chapter, topic: g.topic}) : poolFor();
+    let withMatch = null;
+    if (!g || g.topic === 'ordkunskap') withMatch = Math.random() < .6 ? mkMatch('ord', g ? {chapter: g.chapter} : {}) : null;
+    if (!withMatch && (!g || g.topic === 'pronomen') && Math.random() < .5) withMatch = mkMatch('pron');
+    const items = pickWeighted(p, withMatch ? N - 1 : N, q => weight(q), {key: q => q.topic, max: 4}).map(q => mkItem(q, 'smart'));
+    if (withMatch) items.splice(rnd(items.length + 1), 0, withMatch);
+    return items;
+  }
+  const p = poolFor({topic: mode.topic});
+  const match = (modeId === 'ord' || modeId === 'pron') ? mkMatch(modeId) : null;
+  const items = pickWeighted(p, match ? N - 1 : N, q => weight(q)).map(q => mkItem(q, modeId));
+  if (match) items.splice(rnd(items.length + 1), 0, match);
+  return items;
+}
+function start(modeId, o){
+  const items = buildItems(modeId, o);
+  if (!items.length) { toast('Inga frågor hittades för det valet.'); return; }
+  sess = {mode: modeId, items, idx: 0, total: items.length, results: [], xp: 0, streak: 0, boss: modeId === 'boss', retried: {}, mast: 0, newAch: [], lvl0: levelOf(S.xp), o};
+  S.c.modes[modeId] = 1; save();
+  view = 'round'; renderTop(); showItem();
+}
+function showItem(){
+  const it = sess.items[sess.idx];
+  cur = {it, done: false, phase: 1, mist: 0, sel: {l: null, r: null}, cleared: new Set()};
+  if (it.kind === 'match') { cur.left = shuffle(it.pairs.map((_, i) => i)); cur.right = shuffle(it.pairs.map((_, i) => i)); cur.wrong = new Set(); }
+  else if (it.variant === 'mc' || it.variant === 'isent') it.opts = shuffle(it.q.options);
+  renderRound();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Rendering: topp ---------- */
+function renderTop(){
+  const L = levelOf(S.xp), a = lvlXp(L), b = lvlXp(L + 1), pct = Math.round((S.xp - a) / (b - a) * 100);
+  $('#top').innerHTML = `
+    <div class="brand">🎮 <b>Språkhjälten</b></div>
+    <div class="lvl" title="${S.xp} XP totalt">
+      <div class="badge" aria-label="Nivå ${L}">${L}</div>
+      <div class="meta"><div class="name"><span>${esc(levelName(L))}</span><span class="dim">${S.xp - a} / ${b - a} XP</span></div>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Framsteg till nästa nivå"><i style="width:${pct}%"></i></div></div>
+    </div>
+    <button class="iconbtn" data-act="sound" aria-label="Ljud ${S.set.sound ? 'på' : 'av'}" title="Ljud">${S.set.sound ? '🔊' : '🔇'}</button>
+    <button class="iconbtn" data-act="help" aria-label="Hjälp" title="Hjälp">❓</button>
+    ${view !== 'home' ? '<button class="iconbtn homebtn" data-act="home">🏠 Hem</button>' : ''}`;
+}
+
+/* ---------- Rendering: hem ---------- */
+function groupStats(){
+  const m = {};
+  for (const q of Q) {
+    const g = m[q.chapter + '|' + q.topic] || (m[q.chapter + '|' + q.topic] = {chapter: q.chapter, topic: q.topic, tot: 0, mast: 0, bokT: 0, bokM: 0, exT: 0, exM: 0, n: 0, ok: 0});
+    const s = st(q.id), ms = mastered(q) ? 1 : 0;
+    g.tot++; g.mast += ms; if (q.source === 'bokbaserad') { g.bokT++; g.bokM += ms; } else { g.exT++; g.exM += ms; }
+    if (s) { g.n += s.n; g.ok += s.ok; }
+  }
+  return Object.values(m).sort((x, y) => x.chapter - y.chapter || Object.keys(TOPICS).indexOf(x.topic) - Object.keys(TOPICS).indexOf(y.topic));
+}
+function recommend(){
+  const gs = groupStats().filter(g => g.mast < g.tot);
+  if (!gs.length) return null;
+  gs.forEach(g => g.score = g.mast / g.tot * .6 + (g.ok + 1) / (g.n + 2) * .4);
+  return gs.sort((a, b) => a.score - b.score)[0];
+}
+function renderHome(){
+  view = 'home'; sess = null; renderTop();
+  const total = Q.length, mast = nMast(), revN = Q.filter(needsRevenge).length;
+  const reco = recommend(), ch = S.set.ch;
+  const modeCards = MODES.map(m => {
+    let count, info, dis = false, badge = '';
+    if (m.topic) { const p = poolFor({topic: m.topic}); count = p.length; const mm = p.filter(mastered).length;
+      info = count ? `${count} frågor · ${mm} bemästrade` : `Finns i ${[...new Set(Q.filter(q => q.topic === m.topic).map(q => 'kapitel ' + q.chapter))].join(', ')}`; dis = !count;
+      return card(m, info, dis, '', count ? Math.round(mm / count * 100) : 0); }
+    if (m.id === 'boss') { const n = buildBossCount(); info = `${n} frågor · bästa resultat ${S.c.bestBoss} %`; return card(m, info, !n, '', S.c.bestBoss); }
+    if (m.id === 'rev') { const n = poolFor().filter(needsRevenge).length; info = n ? `${n} frågor att ta revansch på` : 'Inga missade frågor just nu 🎉'; return card(m, info, !n, n ? `<span class="cnt">${n}</span>` : ''); }
+    info = reco ? `Fokus nu: ${TOPICS[reco.topic].name}, kapitel ${reco.chapter}` : 'Du bemästrar allt – bra!';
+    return card(m, info, false, '');
+  }).join('');
+  function card(m, info, dis, extra, pct){
+    return `<button class="mode" style="--c:${m.c}" data-act="mode" data-id="${m.id}" ${dis ? 'disabled' : ''}>${extra}<span class="ic">${m.icon}</span><h3>${m.name}</h3><p>${m.desc}</p><div class="foot">${esc(info)}</div>${pct != null ? `<div class="bar g"><i style="width:${pct}%"></i></div>` : ''}</button>`;
+  }
+  const gs = groupStats();
+  const prog = [1, 2, 3].map(c => `<h3 style="margin:14px 0 4px">Kapitel ${c}</h3>` + gs.filter(g => g.chapter === c).map(g => {
+    const pct = Math.round(g.mast / g.tot * 100);
+    return `<div class="prow"><div class="lbl">${TOPICS[g.topic].icon} ${TOPICS[g.topic].name}<div class="sub">Bok ${g.bokM}/${g.bokT}${g.exT ? ` · Extra ${g.exM}/${g.exT}` : ''}</div></div><div class="bar g" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Bemästrat ${TOPICS[g.topic].name} kapitel ${c}"><i style="width:${pct}%"></i></div><div class="num">${g.mast}/${g.tot} · ${pct} %</div></div>`;
+  }).join('')).join('');
+  const ach = ACH.map(a => `<div class="a ${S.ach[a.id] ? '' : 'lock'}" title="${esc(a.d)}"><span class="i">${S.ach[a.id] ? a.i : '🔒'}</span><b>${esc(a.n)}</b>${esc(a.d)}</div>`).join('');
+  $('#main').innerHTML = `
+    ${storageOK ? '' : '<div class="note">⚠️ Webbläsaren blockerar lagring, så framsteg sparas bara medan sidan är öppen.</div>'}
+    <div class="stats"><div class="stat">✅ Bemästrade: ${mast}/${total}</div><div class="stat">🏆 Prestationer: ${Object.keys(S.ach).length}/${ACH.length}</div><div class="stat">🔥 Bästa serie: ${S.c.bestStreak}</div><div class="stat">🎮 Omgångar: ${S.c.rounds}</div></div>
+    <section class="panel reco"><div class="t"><h2>🎯 ${S.c.rounds ? 'Rekommenderat för dig' : 'Börja här'}</h2>
+      <div>${reco ? (S.c.rounds ? `Du behöver träna mest på <b>${TOPICS[reco.topic].name}</b> i kapitel ${reco.chapter} (${reco.mast}/${reco.tot} bemästrade).` : 'Starta ett träningspass så anpassar spelet frågorna efter hur det går för dig.') : 'Du har bemästrat alla frågor! Kör Bossfight för att visa vad du kan.'}</div></div>
+      ${reco ? `<button class="btn good" data-act="reco">▶ Träna det!</button>` : `<button class="btn good" data-act="mode" data-id="boss">🐉 Bossfight</button>`}</section>
+    <section aria-label="Välj kapitel"><div class="row"><b>Kapitel:</b><div class="chips">${[0, 1, 2, 3].map(c => `<button class="chip" data-act="chapter" data-c="${c}" aria-pressed="${ch === c}">${c ? 'Kapitel ' + c : 'Alla 1–3'}</button>`).join('')}</div></div></section>
+    <h2 style="margin-top:18px">Välj spelläge</h2><div class="grid">${modeCards}</div>
+    <section class="panel"><h2>📊 Framsteg per ämne</h2><div class="dim" style="font-size:.9rem">En fråga är <i>bemästrad</i> när du svarat rätt på den två gånger i rad. <span class="tag bok">📖 Bok</span> = från bokens sidor, <span class="tag ex">✨ Extra</span> = ny träning.</div>${prog}</section>
+    <section class="panel"><h2>🏆 Prestationer</h2><div class="ach">${ach}</div></section>
+    <section class="panel"><h2>⚙️ Inställningar</h2>
+      <label class="sw"><input type="checkbox" data-act="extra" ${S.set.extra ? 'checked' : ''}> Ta med extra träning (märkt ✨ Extra). Bossfight använder alltid bara bokens uppgifter.</label>
+      <label class="sw"><input type="checkbox" data-act="sound2" ${S.set.sound ? 'checked' : ''}> Ljud</label>
+      <div class="row" style="margin-top:8px"><button class="btn sec small" data-act="help">❓ Hur spelar jag?</button><button class="btn sec small" data-act="reset">🗑️ Nollställ framsteg</button></div>
+      <p class="dim" style="font-size:.85rem;margin-bottom:0">Allt sparas bara i den här webbläsaren på den här enheten. Inga konton, inga personuppgifter och inga nätverksanrop.</p></section>`;
+  $('#main').focus({preventScroll: true});
+}
+const buildBossCount = () => Q.filter(q => (!S.set.ch || q.chapter === S.set.ch) && q.source === 'bokbaserad' && ['ordkunskap','stavning','pronomen','räkneord','interjektioner'].includes(q.topic)).length ? buildBoss().length : 0;
+
+/* ---------- Rendering: omgång ---------- */
+const blankify = s => esc(s).replace(/___/g, '<span class="blank" aria-label="saknat ord"></span>');
+const inputHTML = (ph, extra) => `<div class="inp"><input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${esc(ph)}" aria-label="Ditt svar"><button class="btn" data-act="submit" id="submitbtn">Svara</button></div>${extra || ''}`;
+function renderRound(){
+  const it = sess.items[sess.idx], done = sess.results.length, mode = MODES.find(m => m.id === sess.mode);
+  let body = '';
+  if (it.kind === 'match') body = matchHTML(it);
+  else body = qHTML(it);
+  const q = it.q;
+  const meta = it.kind === 'match'
+    ? `<span class="tag">${mode.icon} ${mode.name}</span><span class="tag bok">📖 Från boken</span>`
+    : `<span class="tag">${mode.icon} ${mode.name}</span><span class="tag">Kapitel ${q.chapter}</span><span class="tag">${TOPICS[q.topic].icon} ${TOPICS[q.topic].name}</span>${sess.boss ? '' : srcTag(q)}${it.retry ? '<span class="tag" style="background:#ff7ad966">🔁 Repetition</span>' : ''}`;
+  $('#main').innerHTML = `
+    <div class="rhead"><b>${it.retry ? 'Repetition' : `Fråga ${Math.min(done + 1, sess.total)} av ${sess.total}`}</b>
+      <div class="bar" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${sess.total}" aria-label="Omgångens framsteg"><i style="width:${done / sess.total * 100}%"></i></div>
+      <span class="combo" id="combo">${!sess.boss && sess.streak >= 3 ? '🔥 ' + sess.streak + ' i rad' : ''}</span></div>
+    <div class="qcard" id="qcard"><div class="qmeta">${meta}</div>${body}<div id="fb" aria-live="polite"></div><div class="next" id="nextrow"></div></div>`;
+  const inp = $('#ans'); if (inp) inp.focus({preventScroll: true});
+  else $('#main').focus({preventScroll: true});
+}
+function qHTML(it){
+  const q = it.q, v = it.variant;
+  if (v === 'mc' || (v === 'isent' && cur.phase === 1)) {
+    const lead = v === 'isent' ? '<div class="hint">Välj ett utropsord som passar. Flera kan passa ibland.</div>' : '';
+    const short = it.opts.every(o => o.length < 22);
+    return `<div class="prompt">${blankify(q.prompt)}</div>${lead}<div class="opts ${it.opts.length === 2 || short && it.opts.length === 3 ? 'two' : ''}" role="group" aria-label="Svarsalternativ">${it.opts.map((o, i) => `<button class="opt" data-act="pick" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>${sess.boss ? '<div class="next"><button class="btn good" data-act="lock" id="lockbtn" disabled>Lås svar</button></div>' : ''}`;
+  }
+  if (v === 'isent') { // fas 2: skriv hela meningen
+    return `<div class="hint">${cur.chosen ? 'Bra val: <b>' + esc(cur.chosen) + '</b>. ' : ''}Skriv nu hela meningen med <b>stor bokstav</b> och rätt <b>skiljetecken</b>.</div><div class="prompt">${esc(q.prompt.replace('___', cur.chosen || '…').toLocaleLowerCase('sv-SE'))}</div>${inputHTML('Skriv meningen här', '<div class="keys" aria-label="Skiljetecken"><button data-act="ins" data-t=",">,</button><button data-act="ins" data-t="!">!</button><button data-act="ins" data-t=".">.</button></div>')}`;
+  }
+  if (v === 'spell') return `<div class="hint">Skriv det ord som saknas. Tänk på dubbelteckning och å/ä/ö.</div><div class="prompt">${blankify(q.prompt)}</div>${inputHTML('Skriv ordet')}`;
+  if (v === 'iword') return `<div class="hint">Skriv utropsordet som saknas. Det inleder meningen, så tänk på stor bokstav.</div><div class="prompt">${blankify(q.prompt)}</div>${inputHTML('Skriv utropsordet')}`;
+  if (v === 'pron') {
+    const sentence = q.answers[0].includes(' ');
+    const bank = ['jag','mig','du','dig','han','honom','hon','henne','hen','den','det','vi','oss','ni','er','de','dem'];
+    return `<div class="hint">${sentence ? 'Skriv hela meningen.' : 'Skriv ett ord.'} Subjekt = den som gör något, objekt = den handlingen riktas mot.</div><div class="prompt">${esc(q.prompt)}</div>${inputHTML(sentence ? 'Skriv meningen' : 'Skriv pronomenet', `<details style="margin-top:12px"><summary class="dim" style="cursor:pointer;min-height:36px">Visa pronomenbanken</summary><div class="bank">${bank.map(w => `<button data-act="bank" data-t="${w}">${w}</button>`).join('')}</div></details>`)}`;
+  }
+  if (v === 'num') {
+    const digits = /siffror/.test(q.prompt);
+    return `<div class="hint">${digits ? 'Ordningstal med siffror får ändelse, till exempel 7:e. Mellanrum i stora tal går bra (1 003).' : 'Räkneord skrivs ihop till ett ord, till exempel tjugoett.'}</div><div class="prompt">${esc(q.prompt)}</div>${inputHTML(digits ? 'Skriv med siffror' : 'Skriv med bokstäver')}`;
+  }
+  return '';
+}
+function matchHTML(it){
+  const l = cur.left.map(i => `<button class="mb" data-act="ml" data-i="${i}">${esc(it.pairs[i].a)}</button>`).join('');
+  const r = cur.right.map(i => `<button class="mb" data-act="mr" data-i="${i}">${esc(it.pairs[i].b)}</button>`).join('');
+  return `<div class="prompt">${it.set === 'ord' ? 'Para ihop ordet med rätt betydelse' : 'Para ihop subjektsformen med objektsformen'}</div><div class="hint">Tryck på ett i vänstra kolumnen och sedan på det som hör ihop i den högra. Misstag är okej, du kan försöka igen.</div><div class="match"><div class="col" role="group" aria-label="${it.set === 'ord' ? 'Ord' : 'Subjekt'}">${l}</div><div class="col" role="group" aria-label="${it.set === 'ord' ? 'Betydelser' : 'Objekt'}">${r}</div></div>`;
+}
+
+/* ---------- Svar och återkoppling ---------- */
+function onPick(i){
+  if (cur.done) return;
+  const it = cur.it, opt = it.opts[i];
+  if (sess.boss) { // provläge: välj, sedan lås
+    cur.chosen = opt; cur.picked = i;
+    document.querySelectorAll('.opt').forEach((b, k) => b.classList.toggle('sel', k === i));
+    $('#lockbtn').disabled = false; return;
+  }
+  resolvePick(i);
+}
+function resolvePick(i){
+  const it = cur.it, q = it.q, opt = it.opts[i];
+  cur.chosen = opt; cur.picked = i;
+  if (it.variant === 'isent') {
+    const ok = q.answers.includes(opt);
+    if (!ok) { markOpts(i); return finish({status:'wrong', notes:[]}); }
+    cur.phase = 2; it.opts = null; renderPhase2(); return;
+  }
+  const res = checkMC(q, opt);
+  markOpts(i); finish(res);
+}
+function markOpts(i){
+  const q = cur.it.q;
+  document.querySelectorAll('.opt').forEach((b, k) => {
+    b.disabled = true;
+    const o = cur.it.opts ? cur.it.opts[k] : null, good = o != null && (q.answers.includes(o) || (STYLE_BOTH.has(q.id) && q.options.includes(o)));
+    if (sess.boss) { b.classList.toggle('sel', k === i); return; }
+    if (k === i) b.classList.add(good ? 'right' : 'wrong'); else if (good) b.classList.add('right'); else b.classList.add('dim');
+  });
+}
+function onSubmit(){
+  if (cur.done) return;
+  const inp = $('#ans'); if (!inp) return;
+  const it = cur.it, q = it.q, val = inp.value;
+  if (!norm(val)) { inp.focus(); return; }
+  cur.input = val; inp.disabled = true;
+  let res;
+  if (it.variant === 'isent') res = checkSentence(q, val);
+  else res = checkText(q, val, it.variant);
+  finish(res);
+}
+function onLock(){
+  if (cur.done || cur.chosen == null) return;
+  const it = cur.it;
+  if (it.variant === 'isent' && cur.phase === 1) {
+    const ok = it.q.answers.includes(cur.chosen);
+    if (!ok) { markOpts(cur.picked); return finish({status:'wrong', notes:[]}); }
+    cur.phase = 2; it.opts = null; renderPhase2(); return;
+  }
+  markOpts(cur.picked); finish(checkMC(it.q, cur.chosen));
+}
+function renderPhase2(){
+  const card = $('#qcard'), keep = card.querySelector('.qmeta').outerHTML;
+  card.innerHTML = keep + qHTML(cur.it) + '<div id="fb" aria-live="polite"></div><div class="next" id="nextrow"></div>';
+  $('#ans').focus();
+}
+function finish(res){
+  const it = cur.it, q = it.q; cur.done = true;
+  const newly = record(q, res.status);
+  let gain = res.status === 'ok' ? (it.retry ? 5 : 10) : res.status === 'almost' ? (sess.boss ? 0 : 5) : 0;
+  if (newly) { gain += 5; sess.mast++; }
+  if (res.status === 'ok' && it.variant === 'isent') S.c.interjOk++;
+  sess.xp += gain;
+  if (!it.retry) sess.results.push({q, status: res.status, input: cur.input || cur.chosen, res});
+  if (res.status === 'ok') { sess.streak++; S.c.bestStreak = Math.max(S.c.bestStreak, sess.streak); } else sess.streak = 0;
+  let requeue = false;
+  if (!sess.boss && res.status !== 'ok' && (sess.retried[q.id] || 0) < 2) {
+    sess.retried[q.id] = (sess.retried[q.id] || 0) + 1; requeue = true;
+    sess.items.splice(Math.min(sess.idx + 4, sess.items.length), 0, mkItem(q, sess.mode === 'boss' ? 'smart' : sess.mode, true));
+  }
+  save(); addXP(gain); checkAch(); save();
+  const last = sess.idx + 1 >= sess.items.length;
+  if (sess.boss) {
+    $('#fb').innerHTML = '<div class="fb neutral"><b>✔ Svar sparat.</b> Facit visas efter provet.</div>';
+  } else {
+    showFeedback(res, requeue);
+    const c = $('#combo'); if (c) c.textContent = sess.streak >= 3 ? '🔥 ' + sess.streak + ' i rad' : '';
+    if (gain) { const f = document.createElement('div'); f.className = 'xpfloat'; f.textContent = '+' + gain + ' XP'; $('#qcard').appendChild(f); setTimeout(() => f.remove(), 1300); }
+    beep(res.status === 'ok' ? [660, 880] : [330]);
+  }
+  nextButton(last);
+}
+function nextButton(last){
+  $('#nextrow').innerHTML = `<button class="btn good pulse" data-act="next" id="nextbtn">${last ? 'Se resultat 🏁' : 'Nästa →'}</button>`;
+  $('#nextbtn').focus({preventScroll: true});
+}
+const CHEERS = ['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 💪', 'Bra jobbat! 🙌', 'Helt rätt! 🚀'];
+function showFeedback(res, requeue){
+  const q = cur.it.q, s = res.status, cls = s === 'ok' ? 'ok' : s === 'almost' ? 'almost' : 'bad';
+  const head = s === 'ok' ? CHEERS[rnd(CHEERS.length)] : s === 'almost' ? 'Nästan! 💡' : 'Inte riktigt – nu vet du! 💡';
+  const checks = res.checks && res.checks.length ? `<ul>${res.checks.map(c => `<li>${c.ok ? '✅' : '❌'} ${esc(c.label)}${c.ok ? '' : ` <span class="dim">– ${esc(c.hint)}</span>`}</li>`).join('')}</ul>` : '';
+  const ansLine = s !== 'ok' ? `<div>Rätt svar: <span class="ans">${esc(answerText(q))}</span></div>` : '';
+  $('#fb').innerHTML = `<div class="fb ${cls}"><h3>${head}</h3>${ansLine}${checks}<div style="margin-top:6px">${explain(q)}</div>${(res.notes || []).map(n => `<div style="margin-top:6px">💬 ${n}</div>`).join('')}${requeue ? '<div style="margin-top:6px">🔁 Den här dyker upp igen om en liten stund.</div>' : ''}</div>`;
+}
+
+/* matchning */
+function onMatch(side, i){
+  if (cur.done) return;
+  const col = side === 'l' ? 'ml' : 'mr';
+  if (cur.cleared.has(i)) return;
+  cur.sel[side] = cur.sel[side] === i ? null : i;
+  document.querySelectorAll(`[data-act=${col}]`).forEach(b => b.classList.toggle('sel', +b.dataset.i === cur.sel[side]));
+  if (cur.sel.l != null && cur.sel.r != null) {
+    const l = cur.sel.l, r = cur.sel.r, bl = document.querySelector(`[data-act=ml][data-i="${l}"]`), br = document.querySelector(`[data-act=mr][data-i="${r}"]`);
+    cur.sel = {l: null, r: null};
+    if (l === r) {
+      cur.cleared.add(l); [bl, br].forEach(b => { b.classList.remove('sel'); b.classList.add('done'); b.disabled = true; });
+      beep([700]);
+      if (cur.cleared.size === cur.it.pairs.length) finishMatch();
+    } else {
+      cur.mist++; cur.wrong.add(l); cur.wrong.add(r); beep([300]);
+      [bl, br].forEach(b => { b.classList.remove('sel'); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 450); });
+    }
+  }
+}
+function finishMatch(){
+  const it = cur.it; cur.done = true;
+  let newly = 0;
+  it.pairs.forEach((p, i) => { if (record(byId[p.qid], cur.wrong.has(i) ? 'wrong' : 'ok')) newly++; });
+  const clean = cur.mist === 0, status = clean ? 'ok' : 'almost';
+  if (clean) S.c.matchPerfect++;
+  const gain = (clean ? 10 : 5) + newly * 5; sess.xp += gain; sess.mast += newly;
+  sess.results.push({match: true, status, it, wrong: [...cur.wrong]});
+  if (clean) { sess.streak++; S.c.bestStreak = Math.max(S.c.bestStreak, sess.streak); } else sess.streak = 0;
+  save(); addXP(gain); checkAch(); save();
+  $('#fb').innerHTML = `<div class="fb ${clean ? 'ok' : 'almost'}"><h3>${clean ? 'Perfekt matchning! 🧩' : 'Klart! Alla par hittade 🧩'}</h3>${clean ? '' : `<div>${cur.mist} felklick – ord som krånglade kommer tillbaka i Revanschen.</div>`}<ul>${it.pairs.map(p => `<li>${esc(p.a)} = ${esc(p.b)}</li>`).join('')}</ul></div>`;
+  const f = document.createElement('div'); f.className = 'xpfloat'; f.textContent = '+' + gain + ' XP'; $('#qcard').appendChild(f); setTimeout(() => f.remove(), 1300);
+  nextButton(sess.idx + 1 >= sess.items.length);
+}
+function next(){
+  sess.idx++;
+  if (sess.idx >= sess.items.length) endSession(); else showItem();
+}
+
+/* ---------- Resultat ---------- */
+function missedHTML(r){
+  if (r.match) return `<li class="bad"><b>🧩 Para ihop</b><div>${r.wrong.map(i => `${esc(r.it.pairs[i].a)} = ${esc(r.it.pairs[i].b)}`).join(' · ')}</div></li>`;
+  const q = r.q, shown = r.input ? `<div class="dim">Ditt svar: ${esc(r.input)}</div>` : '';
+  return `<li class="${r.status === 'ok' ? 'ok' : 'bad'}"><b>${blankify(q.prompt)}</b>${shown}<div>Rätt: <b>${esc(answerText(q))}</b></div><div>${explain(q)}</div>${(r.res && r.res.notes || []).map(n => `<div>💬 ${n}</div>`).join('')}${srcTag(q)}</li>`;
+}
+function endSession(){
+  const s = sess, res = s.results, total = res.length, okN = res.filter(r => r.status === 'ok').length, pct = total ? Math.round(okN / total * 100) : 0;
+  S.c.rounds++;
+  let bonus = s.boss ? 0 : 10;
+  if (s.boss) { S.c.bossPlays++; S.c.bestBoss = Math.max(S.c.bestBoss, pct); if (pct >= 70) { S.c.bossWins++; bonus += 50; } if (okN === total) S.c.perfectBoss++; }
+  s.xp += bonus; save(); addXP(bonus); checkAch(); save();
+  view = 'result'; renderTop();
+  const mode = MODES.find(m => m.id === s.mode), L = levelOf(S.xp);
+  const stars = pct >= 90 ? 3 : pct >= 60 ? 2 : 1;
+  const missed = res.filter(r => r.status !== 'ok');
+  const revN = Q.filter(needsRevenge).length;
+  const ach = s.newAch.length ? `<div class="panel"><b>🏆 Nya prestationer</b><div class="ach" style="margin-top:8px">${s.newAch.map(a => `<div class="a new"><span class="i">${a.i}</span><b>${esc(a.n)}</b>${esc(a.d)}</div>`).join('')}</div></div>` : '';
+  const buttons = `<div class="row" style="justify-content:center;margin-top:16px"><button class="btn good" data-act="again">${s.boss ? '🐉 Försök igen' : '▶ Spela igen'}</button>${revN ? `<button class="btn sec" data-act="mode" data-id="rev">🔁 Revanschen (${revN})</button>` : ''}<button class="btn sec" data-act="home">🏠 Hem</button></div>`;
+  if (s.boss) {
+    const win = pct >= 70, byT = {};
+    res.forEach(r => { const t = r.q.topic; (byT[t] = byT[t] || {n: 0, ok: 0}).n++; if (r.status === 'ok') byT[t].ok++; });
+    const emoji = BOSSES[rnd(BOSSES.length)];
+    $('#main').innerHTML = `<section class="panel center"><div class="boss" id="boss">${emoji}</div>
+      <div class="hp"><div class="bar" aria-label="Bossens liv"><i id="hp" style="width:100%"></i></div><div class="dim" style="font-size:.9rem">Bossens liv: <span id="hpn">100</span> %</div></div>
+      <div class="big">${okN} av ${total} rätt · ${pct} %</div>
+      <p>${pct === 100 ? 'Felfritt prov! Bossen föll direkt. 👑' : win ? 'Bossen är besegrad! Starkt jobbat! 🎉' : 'Bossen klarade sig den här gången, men du lärde dig mycket. Ta revansch på det som var svårt! 💪'}</p>
+      <div class="stats" style="justify-content:center"><div class="stat">⭐ +${s.xp} XP</div><div class="stat">Nivå ${L}: ${esc(levelName(L))}</div></div></section>
+      ${ach}
+      <section class="panel"><h2>Så gick det per ämne</h2>${Object.keys(byT).map(t => { const v = byT[t], p = Math.round(v.ok / v.n * 100); return `<div class="prow"><div class="lbl">${TOPICS[t].icon} ${TOPICS[t].name}</div><div class="bar g"><i style="width:${p}%"></i></div><div class="num">${v.ok}/${v.n}</div></div>`; }).join('')}</section>
+      <section class="panel"><h2>Facit</h2><div class="dim" style="margin-bottom:8px">Frågor du missade ligger nu i Revanschen.</div><ul class="rev">${[...missed, ...res.filter(r => r.status === 'ok')].map(missedHTML).join('')}</ul></section>${buttons}`;
+    const hp = 100 - pct;
+    setTimeout(() => { const el = $('#hp'); if (!el) return; el.style.width = hp + '%'; const b = $('#boss'); b.classList.add('hit'); let n = 100; const iv = setInterval(() => { n = Math.max(hp, n - 3); const x = $('#hpn'); if (x) x.textContent = n; if (n <= hp) clearInterval(iv); }, 45); setTimeout(() => { if (win && $('#boss')) $('#boss').classList.add('dead'); }, 1000); }, 400);
+    if (win) setTimeout(() => confetti(200), 1100);
+  } else {
+    $('#main').innerHTML = `<section class="panel center"><div class="stars" aria-label="${stars} av 3 stjärnor">${[1, 2, 3].map(i => `<span style="animation-delay:${i * .25}s;${i > stars ? 'opacity:.25;filter:grayscale(1)' : ''}">⭐</span>`).join('')}</div>
+      <div class="big">${pct === 100 ? 'Perfekt omgång!' : pct >= 70 ? 'Bra jobbat!' : 'Bra kämpat!'}</div>
+      <p>${okN} av ${total} rätt på första försöket · ${mode.icon} ${mode.name}</p>
+      <div class="stats" style="justify-content:center"><div class="stat">⭐ +${s.xp} XP</div><div class="stat">Nivå ${L}: ${esc(levelName(L))}</div>${s.mast ? `<div class="stat">🧠 ${s.mast} nya bemästrade</div>` : ''}</div></section>
+      ${ach}
+      ${missed.length ? `<section class="panel"><h2>Bra att repetera</h2><ul class="rev">${missed.map(missedHTML).join('')}</ul></section>` : '<section class="panel center">Inga missar den här gången! 🎉</section>'}${buttons}`;
+  }
+  if (!s.boss && pct >= 70) confetti(120);
+  $('#main').focus({preventScroll: true}); window.scrollTo(0, 0);
+}
+
+/* ---------- Hjälp, händelser ---------- */
+function help(){
+  showModal('Så här spelar du', `<p>Välj ett spelläge. Du får korta omgångar med frågor från kapitel 1–3.</p>
+    <ul><li><b>Träning:</b> du får svar och förklaring direkt. Fel svar kommer tillbaka lite senare.</li>
+    <li><b>Bossfight:</b> provläge. Du ser facit först efteråt.</li>
+    <li><b>Revanschen:</b> frågor du svarat fel på.</li>
+    <li>Du får XP för kunskap, inte för fart. Ingen tidtagning och inga straff för fel.</li>
+    <li>📖 = uppgift från bokens sidor. ✨ = extra träning som är nyskapad.</li></ul>
+    <p class="dim">Tangentbord: tryck 1, 2, 3 för att välja alternativ och Enter för att gå vidare.</p>`, [{label: 'Kör!', cls: 'good'}]);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  switch (a) {
+    case 'mode': start(t.dataset.id); break;
+    case 'reco': { const r = recommend(); if (r) start('smart', {group: {chapter: r.chapter, topic: r.topic}}); break; }
+    case 'again': start(sess.mode, sess.o); break;
+    case 'chapter': S.set.ch = +t.dataset.c; save(); renderHome(); break;
+    case 'extra': S.set.extra = t.checked; save(); renderHome(); break;
+    case 'sound2': S.set.sound = t.checked; save(); renderTop(); break;
+    case 'sound': S.set.sound = !S.set.sound; save(); renderTop(); if (view === 'home') renderHome(); break;
+    case 'help': help(); break;
+    case 'home':
+      if (view === 'round' && sess && sess.results.length)
+        showModal('Avsluta omgången?', '<p>Dina svar hittills är sparade.</p>', [{label: 'Fortsätt spela'}, {label: 'Avsluta', cls: 'good', fn: renderHome}]);
+      else renderHome();
+      break;
+    case 'reset':
+      showModal('Nollställ framsteg?', '<p>Alla nivåer, XP, prestationer och frågestatistik raderas från den här webbläsaren. Det går inte att ångra.</p>', [{label: 'Avbryt'}, {label: 'Nollställ', cls: 'good', fn: () => { const set = S.set; S = fresh(); S.set = set; save(); renderHome(); toast('Framstegen är nollställda.'); }}]);
+      break;
+    case 'pick': onPick(+t.dataset.i); break;
+    case 'lock': onLock(); break;
+    case 'submit': onSubmit(); break;
+    case 'next': next(); break;
+    case 'ml': onMatch('l', +t.dataset.i); break;
+    case 'mr': onMatch('r', +t.dataset.i); break;
+    case 'ins': case 'bank': {
+      const inp = $('#ans'); if (!inp || inp.disabled) break;
+      if (a === 'ins') { const p = inp.selectionStart == null ? inp.value.length : inp.selectionStart; inp.value = inp.value.slice(0, p) + t.dataset.t + inp.value.slice(inp.selectionEnd == null ? p : inp.selectionEnd); inp.focus(); inp.setSelectionRange(p + 1, p + 1); }
+      else { inp.value = (inp.value && !/\s$/.test(inp.value) ? inp.value + ' ' : inp.value) + t.dataset.t; inp.focus(); }
+      break;
+    }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'round' || !cur) return;
+  if (e.key === 'Enter' && e.target.id === 'ans') { e.preventDefault(); onSubmit(); return; }
+  if (e.target.tagName === 'INPUT' || cur.done || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-9]$/.test(e.key)) { const b = document.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (b && !b.disabled) b.click(); }
+  else if (e.key === 'Enter') { const l = $('#lockbtn'); if (l && !l.disabled) l.click(); }
+});
+
+/* ---------- Självtest (öppna index.html?selftest) ---------- */
+function selfTest(){
+  const out = []; let fails = 0, passes = 0;
+  const t = (name, cond, info) => { if (cond) passes++; else { fails++; out.push('FAIL ' + name + (info ? ': ' + info : '')); } };
+  const fakeSess = (items, mode, boss) => { sess = {mode: mode || 'smart', items, idx: 0, total: items.length, results: [], xp: 0, streak: 0, boss: !!boss, retried: {}, mast: 0, newAch: [], lvl0: 1, o: undefined}; view = 'round'; showItem(); };
+  const wrongOf = q => q.options.find(o => !q.answers.includes(o) && !(STYLE_BOTH.has(q.id)));
+  function answer(good){
+    const it = cur.it;
+    if (it.kind === 'match') { it.pairs.forEach((p, i) => { if (!good && i === 0) { const j = (i + 1) % it.pairs.length; document.querySelector(`[data-act=ml][data-i="${i}"]`).click(); document.querySelector(`[data-act=mr][data-i="${j}"]`).click(); } document.querySelector(`[data-act=ml][data-i="${i}"]`).click(); document.querySelector(`[data-act=mr][data-i="${i}"]`).click(); }); return; }
+    const q = it.q, v = it.variant;
+    const pickOpt = txt => { const k = it.opts.indexOf(txt); document.querySelector(`.opt[data-i="${k}"]`).click(); if (sess.boss) document.querySelector('#lockbtn').click(); };
+    const typeIn = txt => { const inp = $('#ans'); inp.value = txt; $('#submitbtn').click(); };
+    if (v === 'mc') pickOpt(good ? q.answers.find(a => q.options.includes(a)) : (wrongOf(q) || q.options[0]));
+    else if (v === 'isent') {
+      if (!good && Math.random() < .5) { pickOpt(wrongOf(q) || q.options[0]); return; }
+      pickOpt(q.options.find(o => q.answers.includes(o))); typeIn(good ? exampleSentence(q) : q.answers[0] + ' ' + INTERJ[q.id].tail);
+    } else typeIn(good ? q.answers[0] : 'qqqq');
+  }
+  // 1. Dataintegritet
+  t('118+ frågor', Q.length >= 118, Q.length);
+  t('unika id', new Set(Q.map(q => q.id)).size === Q.length);
+  for (const q of Q) {
+    for (const k of ['id','chapter','page','topic','type','prompt','answers','explanation','source']) t(q.id + ' har ' + k, q[k] != null && q[k] !== '');
+    t(q.id + ' answers lista', Array.isArray(q.answers) && q.answers.length > 0);
+    t(q.id + ' ämne känt', !!TOPICS[q.topic]);
+    if (q.type === 'multiple_choice') {
+      t(q.id + ' har options', Array.isArray(q.options) && q.options.length >= 2);
+      t(q.id + ' option med rätt svar', q.options.some(o => q.answers.includes(o)));
+      t(q.id + ' unika options', new Set(q.options).size === q.options.length);
+      t(q.id + ' minst ett fel alternativ', !!wrongOf(q) || STYLE_BOTH.has(q.id));
+    }
+    if (q.topic === 'interjektioner' && q.source === 'bokbaserad' && q.type === 'multiple_choice') t(q.id + ' interj-konfig', !!INTERJ[q.id]);
+  }
+  // 2. Alla frågor kan visas och rättas (rätt/fel)
+  S = fresh();
+  let rendered = 0;
+  for (const q of Q) {
+    const vs = new Set([variantOf(q, 'x'), variantOf(q, 'x'), variantOf(q, 'x'), variantOf(q, 'x')]);
+    if (q.topic === 'stavning' && q.source === 'bokbaserad') { vs.add('spell'); vs.add('mc'); }
+    for (const v of vs) {
+      fakeSess([{kind:'q', q, variant: v, retry: false}]);
+      const card = $('#qcard');
+      t(q.id + '/' + v + ' renderas', !!card && card.textContent.length > 10);
+      if (v === 'mc' || v === 'isent') t(q.id + '/' + v + ' antal alternativ', document.querySelectorAll('.opt').length === q.options.length);
+      else t(q.id + '/' + v + ' har inputfält', !!$('#ans'));
+      rendered++;
+      answer(true); t(q.id + '/' + v + ' rätt svar -> ok', sess.results[0] && sess.results[0].status === 'ok', sess.results[0] && JSON.stringify(sess.results[0].res));
+      t(q.id + '/' + v + ' feedback visas', !!document.querySelector('.fb'));
+      fakeSess([{kind:'q', q, variant: v, retry: false}]);
+      if (v === 'mc' && !wrongOf(q)) continue;
+      answer(false); t(q.id + '/' + v + ' fel svar -> inte ok', sess.results[0] && sess.results[0].status !== 'ok', sess.results[0] && sess.results[0].status);
+    }
+  }
+  // 3. Slumpning ändrar inte facit
+  for (const q of Q.filter(x => x.type === 'multiple_choice')) for (let i = 0; i < 15; i++) {
+    const o = shuffle(q.options);
+    t(q.id + ' shuffle behåller alternativ', o.length === q.options.length && o.every(x => q.options.includes(x)));
+    t(q.id + ' shuffle: facit kvar', o.filter(x => checkMC(q, x).status === 'ok').length === q.options.filter(x => checkMC(q, x).status === 'ok').length);
+  }
+  // 4. Rättningsregler
+  const Qx = id => byId[id];
+  const ck = (id, txt, kind) => checkText(Qx(id), txt, kind).status;
+  t('fjorton med mellanslag/versal', ck('q060', '  Fjorton ', 'num') === 'ok');
+  t('å/ä/ö krävs', ck('q061', 'nittionio', 'num') === 'ok' && checkText(Qx('q062'), 'trettioforsta', 'num').status === 'wrong');
+  t('ordningstal kräver ändelse', ck('q063', '44', 'num') === 'wrong' && /ändelse/.test(checkText(Qx('q063'), '44', 'num').notes.join()));
+  t('44:e ok', ck('q063', '44:e', 'num') === 'ok' && ck('q065', '87:E', 'num') === 'ok');
+  t('fel ändelse', ck('q063', '44:a', 'num') === 'wrong');
+  t('tusentalsmellanrum', ck('q066', '1 003', 'num') === 'ok' && ck('q066', '1003', 'num') === 'ok' && ck('q066', '1 003', 'num') === 'ok');
+  t('121 (mellanslag mitt i tal ignoreras)', ck('q064', '121', 'num') === 'ok');
+  t('pronomen: mening utan punkt ok med tips', (() => { const r = checkText(Qx('q057'), 'hon pussade honom', 'pron'); return r.status === 'ok' && r.notes.length === 2; })());
+  t('pronomen: rätt mening', ck('q059', 'Vi spelade mot dem.', 'pron') === 'ok' && ck('q059', 'Vi spelade mot dom.', 'pron') === 'wrong');
+  t('pronomen: ord', ck('q041', 'Honom', 'pron') === 'ok' && ck('q041', 'han', 'pron') === 'wrong');
+  t('stavning skriv: versaler ok', ck('q019', 'SANT', 'spell') === 'ok' && ck('q019', 'sannt', 'spell') === 'wrong');
+  t('stavning: dubbelteckning', ck('q032', 'glöma', 'spell') === 'wrong' && ck('q032', 'glömma', 'spell') === 'ok');
+  t('stilval: båda godtas', checkMC(Qx('q067'), '1:a').status === 'ok' && checkMC(Qx('q070'), '5').status === 'ok' && checkMC(Qx('q071'), '30:e').status === 'ok');
+  t('pi: bara 3,14', checkMC(Qx('q068'), 'tre komma fjorton').status === 'wrong' && checkMC(Qx('q068'), '3,14').status === 'ok');
+  const cs = (id, txt) => checkSentence(Qx(id), txt).status;
+  t('mening: Nej, kom inte hit!', cs('q072', 'Nej, kom inte hit!') === 'ok');
+  t('mening: flera ord', cs('q072', 'Stopp! Kom inte hit!') === 'ok' && cs('q072', 'Halt, kom inte hit.') === 'ok');
+  t('mening: liten bokstav -> almost', cs('q072', 'nej, kom inte hit!') === 'almost');
+  t('mening: saknat komma -> almost', cs('q072', 'Nej kom inte hit!') === 'almost');
+  t('mening: saknat slut -> almost', cs('q072', 'Nej, kom inte hit') === 'almost');
+  t('mening: stor bokstav efter komma -> almost', cs('q072', 'Nej, Kom inte hit!') === 'almost');
+  t('mening: liten efter utropstecken -> almost', cs('q072', 'Stopp! kom inte hit!') === 'almost');
+  t('mening: fel ord -> wrong', cs('q072', 'Skål, kom inte hit!') === 'wrong');
+  t('mening: Välkomna till oss!', cs('q074', 'Välkomna till oss!') === 'ok' && cs('q074', 'Välkomna, till oss!') === 'almost');
+  t('mening: Klirr', cs('q075', 'Klirr! Tyra slog i glaset med skeden.') === 'ok' && cs('q075', 'Klirr, Tyra slog i glaset med skeden.') === 'ok' && cs('q075', 'Klirr! tyra slog i glaset med skeden.') === 'almost');
+  t('mening: Hej på er allihop', ['Hej på er allihop!', 'Goddag på er allihop!', 'Hallå på er allihop!', 'Godkväll på er allihop.'].every(x => cs('q077', x) === 'ok'));
+  t('mening: Ticktack', cs('q078', 'Ticktack, tiden går.') === 'ok' && cs('q078', 'ticktack, tiden går.') === 'almost');
+  t('mening: separat feedback', (() => { const r = checkSentence(Qx('q072'), 'nej kom inte hit'); return r.checks.length === 5 && !r.checks[1].ok && !r.checks[2].ok && !r.checks[4].ok && r.checks[0].ok; })());
+  t('utropsord ensamt: Aj / aj', ck('q079', 'Aj', 'iword') === 'ok' && ck('q079', 'aj', 'iword') === 'almost');
+  t('levenshtein', levenshtein('kitten', 'sitting') === 3);
+  t('ordningstalsändelse', ordEnding(1) === ':a' && ordEnding(2) === ':a' && ordEnding(3) === ':e' && ordEnding(11) === ':e' && ordEnding(12) === ':e' && ordEnding(21) === ':a' && ordEnding(44) === ':e');
+  // 5. Lägen, kapitelval, omstart
+  const MODEIDS = MODES.map(m => m.id);
+  for (const ch of [0, 1, 2, 3]) for (const m of MODEIDS) {
+    S = fresh(); S.set.ch = ch; S.set.extra = true;
+    if (m === 'rev') { Q.filter(q => !ch || q.chapter === ch).slice(0, 12).forEach(q => record(q, 'wrong')); }
+    const items = buildItems(m);
+    if (m === 'rev' || m === 'smart' || m === 'boss') t(`läge ${m}/kap${ch} har frågor`, items.length > 0);
+    t(`läge ${m}/kap${ch} rätt kapitel`, items.every(i => i.kind === 'match' ? i.pairs.every(p => !ch || byId[p.qid].chapter === ch) : (!ch || i.q.chapter === ch)));
+    if (m === 'boss') t(`boss kap${ch} bara bokbaserade`, items.every(i => i.q.source === 'bokbaserad'));
+    if (m === 'boss') t(`boss kap${ch} antal`, ch ? items.length >= 8 : items.length >= 25, items.length);
+    if (m !== 'boss') t(`läge ${m}/kap${ch} max 10 frågor`, items.length <= 10);
+    const topic = (MODES.find(x => x.id === m) || {}).topic;
+    if (topic) t(`läge ${m} håller sig till ämnet`, items.every(i => i.kind === 'match' || i.q.topic === topic));
+  }
+  S = fresh(); S.set.extra = false;
+  t('extra av -> bara bokbaserat', buildItems('smart').every(i => i.kind === 'match' || i.q.source === 'bokbaserad'));
+  // Spela igenom varje läge helt (alla rätt) via gränssnittet
+  S = fresh();
+  for (const m of MODEIDS) {
+    if (m === 'rev') { Q.slice(0, 8).forEach(q => record(q, 'wrong')); }
+    start(m); const n0 = sess.items.length; let guard = 0;
+    while (view === 'round' && guard++ < 80) { answer(true); const nb = $('#nextbtn'); t(`${m}: nästa-knapp finns`, !!nb); if (!nb) break; nb.click(); }
+    t(`${m}: resultat visas`, view === 'result' && /Spela igen|Försök igen/.test($('#main').textContent), view);
+    t(`${m}: alla rätt`, sess.results.every(r => r.status === 'ok') && sess.results.length === n0, sess.results.map(r => r.status).join());
+    $('[data-act=again]').click(); t(`${m}: omstart`, view === 'round' && sess.idx === 0 && sess.results.length === 0);
+    $('[data-act=home]').click(); const md = document.querySelector('.modal-bg [data-mb="1"]'); if (md) md.click();
+    t(`${m}: hem`, view === 'home' && !!document.querySelector('.mode'));
+  }
+  // Retry efter fel svar (träning) men inte i provläge
+  S = fresh(); start('stav'); const len0 = sess.items.length; answer(false);
+  t('fel svar köar repetition några frågor senare', sess.items.length === len0 + 1 && sess.items[Math.min(sess.idx + 4, len0)].retry === true);
+  t('fel svar visar rätt svar', /Rätt svar/.test($('#fb').textContent));
+  S = fresh(); start('boss'); const lb = sess.items.length; answer(false);
+  t('boss: ingen direkt återkoppling', !document.querySelector('.fb.ok, .fb.bad') && sess.items.length === lb);
+  let g2 = 0; while (view === 'round' && g2++ < 80) { answer(g2 % 2 === 0); $('#nextbtn').click(); }
+  t('boss: resultat med facit', view === 'result' && !!$('#hp') && /Facit/.test($('#main').textContent));
+  t('boss: fel hamnar i revansch', Q.filter(needsRevenge).length > 0);
+  // Revanschen anpassas efter svagheter
+  S = fresh(); const weak = Q.filter(q => q.topic === 'stavning' && q.chapter === 1); weak.forEach(q => { record(q, 'wrong'); record(q, 'wrong'); });
+  const rv = buildItems('rev'); t('revansch: bara missade', rv.length > 0 && rv.every(i => needsRevenge(i.q)));
+  Q.filter(q => q.topic === 'ordkunskap').forEach(q => { record(q, 'ok'); record(q, 'ok'); });
+  const sm = buildItems('smart'); const share = sm.filter(i => i.kind === 'q' && i.q.topic === 'stavning').length;
+  t('träningspass prioriterar svaga ämnen', share >= 2, share);
+  t('rekommendation pekar på svagt ämne', (() => { const r = recommend(); return r && r.topic === 'stavning' && r.chapter === 1; })());
+  record(weak[0], 'ok'); record(weak[0], 'ok'); t('två rätt i rad bemästrar', mastered(weak[0]) && !needsRevenge(weak[0]));
+  // XP, nivåer, prestationer
+  S = fresh(); t('nivå 1 vid 0 xp', levelOf(0) === 1 && levelOf(59) === 1 && levelOf(60) === 2 && levelOf(180) === 3);
+  start('ord'); let g3 = 0; while (view === 'round' && g3++ < 40) { answer(true); $('#nextbtn').click(); }
+  t('xp ökar', S.xp >= 100, S.xp); t('prestation första steget', !!S.ach.first);
+  t('ingen tidsbonus: ingen timer i koden', !/setInterval\([^)]*Date/.test(String(answer)));
+  // 6. Lagring
+  S = fresh(); S.xp = 321; saveRaw(); const L2 = load(); t('spara/läs', L2.xp === 321);
+  const origSet = Storage.prototype.setItem, origGet = Storage.prototype.getItem;
+  Storage.prototype.setItem = () => { throw new Error('blocked'); }; Storage.prototype.getItem = () => { throw new Error('blocked'); };
+  let thrown = false; try { saveRaw(); const x = load(); t('blockerad lagring ger tomt läge', x.xp === 0); } catch (e) { thrown = true; }
+  t('blockerad lagring kraschar inte', !thrown && storageOK === false);
+  Storage.prototype.setItem = origSet; Storage.prototype.getItem = origGet; storageOK = true;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  // 7. Hemvy och kapitelknappar
+  S = fresh(); renderHome();
+  t('hem: 8 spellägen', document.querySelectorAll('.mode').length === 8);
+  document.querySelector('[data-act=chapter][data-c="3"]').click();
+  t('kapitelval 3 sparas', S.set.ch === 3 && document.querySelector('[data-act=chapter][data-c="3"]').getAttribute('aria-pressed') === 'true');
+  t('kap 3: pronomen avstängt, utrop på', document.querySelector('.mode[data-id=pron]').disabled && !document.querySelector('.mode[data-id=utrop]').disabled);
+  document.querySelector('[data-act=chapter][data-c="0"]').click(); t('alla kapitel', S.set.ch === 0 && !document.querySelector('.mode[data-id=pron]').disabled);
+  t('inga nätverksanrop i koden', !/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(document.scripts[document.scripts.length - 1].textContent.replace(/\/\* ---------- Självtest[\s\S]*$/, '')));
+  S = fresh(); renderHome();
+  return {passes, fails, out, rendered};
+}
+
+renderHome();
+if (TESTING) {
+  let r; try { r = selfTest(); } catch (e) { r = {passes: 0, fails: 1, out: ['EXCEPTION ' + e.message + '\n' + e.stack], rendered: 0}; }
+  const pre = document.createElement('pre'); pre.id = 'selftest-out';
+  pre.textContent = `SELFTEST ${r.fails ? 'FAIL' : 'PASS'} pass=${r.passes} fail=${r.fails} renderade=${r.rendered}\n` + r.out.slice(0, 60).join('\n');
+  document.body.appendChild(pre); document.title = 'SELFTEST ' + (r.fails ? 'FAIL' : 'PASS'); console.log(pre.textContent);
+}
+})();
+</script>
+</body>
+</html>
